@@ -54,3 +54,54 @@ test('teaching links open a specified half-beat without playing music',t=>check(
  await p.goto(file+'#pocket-walk/2/2');await p.waitForSelector('[data-frame="2"].on');assert.deepEqual(await p.evaluate(()=>[course,study.s,study.beat,study.crop,study.play,run]),[6,1,1,'feet',false,false]);
  await p.goto(file+'#night-shift/4/5.5');await p.waitForSelector('[data-frame="9"].on');assert.equal(await p.textContent('#moment'),'手收回来');
 }));
+test('foundation directory, bilingual and skill filters, saved courses, mobile and dance access',t=>check(t,async p=>{
+ await p.click('#selectLesson');assert.equal(await p.locator('[data-course]').count(),54);
+ await p.fill('#findCourse','跑步');assert.equal(await p.locator('[data-course]').count(),1);
+ const runner=await p.locator('[data-course]').getAttribute('data-course');await p.click('[data-save]');
+ await p.reload();await p.setViewportSize({width:375,height:812});await p.click('#selectLesson');await p.click('[data-group="saved"]');
+ assert.equal(await p.locator('[data-course]').count(),1);assert.equal(await p.locator('[data-course]').getAttribute('data-course'),runner);
+ await p.click('[data-group="party"]');assert.equal(await p.locator('[data-course]').count(),12);
+ await p.selectOption('#levelFilter','1');assert.ok(await p.locator('[data-course]').count()<12);
+ await p.selectOption('#levelFilter','0');await p.fill('#findCourse','runningman');assert.equal(await p.locator('[data-course]').count(),1);
+ assert.ok(await p.evaluate(()=>$('modal').scrollWidth<=$('modal').clientWidth+1));await p.click('[data-course]');
+ assert.equal(await p.textContent('#title'),'Running Man');await p.click('[data-step="1"]');await p.click('#detail');await p.click('#talk');await p.waitForFunction(()=>narrator?.currentTime>.04);await p.click('#trainHere');
+ await p.click('[data-step="3"]');assert.ok(await p.isVisible('#veil'));await p.click('#selectLesson');await p.click('[data-group="dance"]');await p.click('[data-course="7"]');assert.equal(await p.evaluate(()=>nbeats()),8);
+}));
+test('each foundation has distinct coached steps, cues, audio and continuous finite poses',t=>check(t,async p=>{
+ const check=await p.evaluate(()=>{
+  let failures=[],moves=new Set(),labels=new Set();
+  for(let i=0;i<courses.length;i++){
+   course=i;if(isDance())continue;
+   const name=courses[i][0];labels.add(name);
+   if(!voiceFiles['start-'+i]||!songs[lessonTrack[i]]||new Set(routines[i]).size!==3)failures.push(name);
+   for(let s=0;s<3;s++){
+    const key=keyAt(s),phrase=phraseAt(s),frames=[];
+    if(!voiceFiles['step-'+key]||!voiceFiles['ex-'+key]||phrase[3].length!==4||!phrase[4]||!phrase[5])failures.push(key);
+    for(let j=0;j<16;j++){
+     const pose=phrasePose(j/2,s);frames.push(pose);
+     if(!countCue(key,j)||JSON.stringify(pose).includes('null')||!Number.isFinite(pose.dip))failures.push(key+'@'+j);
+    }
+    if(i>=8&&s>0){const sig=JSON.stringify(frames);if(moves.has(sig))failures.push('duplicate '+key);moves.add(sig);}
+   }
+  }
+  return [labels.size,moves.size,failures];
+ });assert.deepEqual(check,[52,92,[]]);
+}));
+test('problem-first paths keep the intended lesson order and can return to the full library',t=>check(t,async p=>{
+ await p.click('#selectLesson'); await p.selectOption('#pathFilter','steps');
+ assert.deepEqual(await p.locator('[data-course] b').allTextContents(),['Down Bounce','Side Groove','Step Touch','Groove Walk','Running Man']);
+ await p.click('[data-course="3"]');await p.click('#selectLesson');assert.equal(await p.inputValue('#pathFilter'),'steps');
+ await p.selectOption('#pathFilter','time');assert.ok((await p.locator('[data-course] b').allTextContents()).includes('Offbeat'));
+ await p.setViewportSize({width:360,height:740});assert.ok(await p.evaluate(()=>$('modal').scrollWidth<=$('modal').clientWidth+1));
+ await p.click('[data-group=all]');assert.equal(await p.locator('[data-course]').count(),54);
+}));
+test('check key teaching moments: isolation, foot positions, rhythm and holds',t=>check(t,async p=>{
+ const states=await p.evaluate(()=>{
+  const at=(name,t,s=1)=>{course=courses.findIndex(c=>c[0]===name);return phrasePose(t,s)};
+  const runner=at('Running Man',.5,2),right=at('Running Man',0),back=at('Running Man',1);
+  const slide=at('Chest Slide',0),idle=at('Chest Slide',1);
+  const off=at('Offbeat',.5),sync=at('Syncopation',1.5),fast=at('Double Time',.25);
+  return [runner.leftY>0&&runner.rightY===0&&runner.punch>0&&runner.shift>0,right.rightZ>runner.rightZ&&runner.rightZ>back.rightZ,
+   slide.chestX>idle.chestX&&slide.dip===idle.dip,off.push>.9&&off.dip<.15,sync.dip>.75,fast.dip<.2,at('Stop Go',2,2).finish===1&&at('Stop Go',3.5,2).finish===1];
+ });assert.deepEqual(states,Array(7).fill(true));
+}));

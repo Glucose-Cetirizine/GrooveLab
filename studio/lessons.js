@@ -11,7 +11,7 @@ const additions=[
  ['Pocket Walk','小步出发，提膝后定住','POCKET',90,['下沉推掌','左右并点','提膝摆臂','开合定格']],
  ['Night Shift','前后摇，换成脚跟点地','SHIFT',80,['后摇拉肘','交替点跟','横移推手','双击收尾']]
 ];
-const isDance=(i=course)=>i>=6;
+const isDance=(i=course)=>i===6||i===7;
 // title, main body area, first tricky beat (zero-based), 4 pairs of counts, common error, short drill.
 const phrases={
  down:['下沉别停在底下','hips',0,['1、2：膝盖和髋一起松开，数字拍坐到最低。','3、4：在两个数字中间弹回来，腿不锁直。','5、6：肩膀跟身体落下，别用头去点拍。','7、8：第 8 拍下去后还要弹起，准备接下一轮。'],'如果只能看到头动，先别管肩，把手放在腰侧，感觉腰也在上下走。','口令：沉、弹。先做小一点，连做八拍。'],
@@ -35,6 +35,7 @@ const keyAt = s=>routines[course][s];
 const phraseAt = s=>phrases[keyAt(s)];
 function phrasePose(b,s){
  const key=keyAt(s), q=mod(b,8), u=mod(b,4), c=Math.cos(q*Math.PI), up=key.startsWith('up');
+ if(exercises[key])return scorePose(exercises[key],q);
  let dip=.10+(.5+.5*(up?-1:1)*Math.cos(q*2*Math.PI))*.90*amps[amp][1],shift=0,rock=0,move=0,delta=0,side=1,lift=0,knee=0,heel=0,push=0,open=0,punch=0,reach=0,finish=0;
  const swing=Math.cos((u-.5)*Math.PI/2), step=(u+1)%4, part=Math.floor(step),m=step-part,ease=(1-Math.cos(Math.PI*m))*.5;
  const mix=a=>a[part]*(1-ease)+a[part+1]*ease;

@@ -1,11 +1,4 @@
 // The study player is local to the dialog. Its clock never advances the lesson.
-const lessonTrack=[3,7,8,5,4,6,3,4];
-function coursePicker(){
- pause();$('modal').classList.add('coursePicker');
- const card=(c,i)=>'<button class="choice '+(course===i?'active':'')+'" data-course="'+i+'"><span><b>'+c[0]+'</b><small>'+c[1]+'</small><small>'+c[3]+' BPM · '+(idx===localSlot?'本机音乐':songs[lessonTrack[i]][0])+'</small></span>'+icon(course===i?'Check':'ChevronRight')+'</button>';
- dialog('选一节课','<h3>元素训练 <span>先跟跳，再撤掉示范</span></h3><div class="courseGrid">'+courses.slice(0,6).map(card).join('')+'</div><h3>原创成品舞 <span>4 个八拍，连起来跳</span></h3><div class="courseGrid danceGrid">'+courses.slice(6).map((c,i)=>card(c,i+6)).join('')+'</div>');
- all('[data-course]').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.course;closeModal();pickCourse(i);if(idx!==localSlot)changeTrack(lessonTrack[i])});
-}
 let study=null,detailRenderer=null,studyRaf=0,narrator=null,studyTicks=true;
 const studyCanvas=document.createElement('canvas');studyCanvas.setAttribute('aria-label','动作局部慢放');
 const crops={full:'全身',hips:'髋膝',feet:'脚步',upper:'上身'};
@@ -53,7 +46,7 @@ function openStudy(){
 }
 function showPhrase(s){
  const [title,crop,start,,mistake,drill]=phraseAt(s);stopTalk();cancelAnimationFrame(studyRaf);
- study={s,crop,beat:start,side:['rock','row'].includes(keyAt(s))?2:keyAt(s)==='heel'?1:0,play:false,rate:study?.rate||.5,hard:false};
+ study={s,crop,beat:start,side:exercises[keyAt(s)]?.angle??(['rock','row'].includes(keyAt(s))?2:keyAt(s)==='heel'?1:0),play:false,rate:study?.rate||.5,hard:false};
  $('joinNote').hidden=!isDance();$('joinNote').textContent=isDance()?(s===3?'收尾：':'接下一段：')+handover[course][s]:'';
  $('lessonFocus').textContent=title;$('common').textContent=mistake;$('drill').textContent=drill;
  $('hard').innerHTML=icon('Repeat1')+'循环 '+(start+1)+'–'+(start+2)+' 拍';
@@ -72,6 +65,7 @@ const handover={
 };
 // Each entry describes one frozen half-beat, not an inferred assessment of the learner.
 function countCue(key,f){
+ if(exercises[key]){const cues=exercises[key].cues;return cues[f%cues.length]}
  const touch=['右脚踩实','左脚往里收','左脚轻点','左脚向左打开','左脚踩实','右脚往里收','右脚轻点','右脚向右打开'];
  const cues={
   down:['膝髋一起沉','回弹，膝盖别锁直'],up:['向上弹，脚跟贴地','膝盖松下来'],
@@ -106,17 +100,23 @@ function paintStudy(){
   const focusHands=['push','drive','reach','hit','row','freeze'].includes(key);
   if(crop==='feet'||crop==='full'&&key!=='freeze'&&key!=='hit')points=body.feet.map((pt,i)=>[pt,support!==0&&support!==i*2-1]);
   if(crop==='hips'||crop==='full')points.push([body.hips]);
-  if(crop==='upper')points.push([body.upper]);
+  if(crop==='upper'){
+   const id=exercises[key]?.id;
+   if(['nod','headSlide'].includes(id))points.push([body.head]);
+   else if(['shoulder','shoulderRoll','dougie','prep'].includes(id))points.push(...body.shoulder.map(pt=>[pt]));
+   else if(['cabbage','wop','off','smurf'].includes(id))points.push(...body.hand.map(pt=>[pt,true]));
+   else points.push([body.upper]);
+  }
   if(focusHands&&(crop==='upper'||crop==='full'&&['freeze','hit'].includes(key)))points.push(...body.hand.map(pt=>[pt,true]));
  }
  all('#pins i').forEach((pin,i)=>{let item=points[i];pin.hidden=!item;if(item){const [[x,y],light]=item;pin.style.transform='translate('+x+'px,'+y+'px)';pin.classList.toggle('light',!!light)}});
  const status=[f,hard,rate,s,crop,side,support].join(':');if(status===study.status)return;study.status=status;
  markChoice('part',s);markChoice('frame',f);markChoice('side',side);markChoice('zoom',crop);markChoice('rate',rate);
  toggleClass('hard','on',hard);$('hard').setAttribute('aria-pressed',hard);
- const hold=(key==='freeze'||key==='hit')&&beat>=6;
+ const hold=(key==='freeze'||key==='hit')&&beat>=6||exercises[key]?.id==='stop'&&pose.finish===1;
  const weight=support===0?'双脚支撑':support>0?'重心偏右':'重心偏左';
  $('countBadge').textContent=num+(f%2?' &':'');$('balance').textContent=hold?'定住，不补拍':weight;
  $('moment').textContent=countCue(key,f);
- $('instant').textContent='第 '+num+' 拍'+(f%2?'后半拍':'')+'　·　'+(hold?'保持造型':(key.startsWith('up')?!(f%2):f%2)?'回弹':'下沉');
+ $('instant').textContent='第 '+num+' 拍'+(f%2?'后半拍':'')+'　·　'+(hold?'保持造型':exercises[key]?countCue(key,f):(key.startsWith('up')?!(f%2):f%2)?'回弹':'下沉');
  $('beatNote').textContent=phrase[3][Math.floor(beat/2)];
 }
