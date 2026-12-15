@@ -1,0 +1,23 @@
+# GROOVE LAB · 律动训练馆
+
+直接用支持 WebGL 和 Web Audio 的浏览器打开 [GrooveLab.html](../docs/prototype/GrooveLab.html)。音乐、3D、口令、讲解和字体都在文件内。真人参考和原曲链接需要联网。训练与导入都无需登录。
+
+## 怎么练
+
+1. 「选课 · 成品舞」选元素课或一支 32 拍原创短舞。每节课有默认配乐。点「换音乐」可保持相同的训练速度换风格；勾选「用曲目原速」可避免变调。
+2. 播放前有四拍预备。点「难点拆解」，先看一个八拍的示范，点数字或 & 定格，再切到脚步、髋膝或上身。拍点声与语音讲解可以分开开启。动作是程序生成的教学示意，未做老师验收或受力测量。
+3. 「本地音乐」接受浏览器能解码、大小不超过 35 MB 的本机音频。匀速 4/4 最合适：先填 BPM 或跟拍点四下，在第一个强拍点「用当前播放位置」，检查后确认。刷新后需重新导入。视频仅在本地回放，不进行自动评分。
+
+直接打开 HTML 文件或在普通静态站点上使用时，老师可在网址末尾加上 `#pocket-walk/2/2`，直接打开第二段第 2 拍的脚步拆解。最后一位支持半拍，例如 `#night-shift/4/5.5`。页面不会自动播放。临时预览服务首次授权会重置网址，需先进入训练馆再选择段落。
+
+## 维护
+
+在项目根目录运行 `node studio/build.cjs` 生成离线版，构建只用 Node 内置模块。页面结构和外观在 page.html 及 CSS 文件中；lessons.js 定义段落、动作、纠错说明；study.js 负责逐半拍观察和特写；model.js 负责 3D 骨架和投影；library.js 和 sound.js 负责音频。不要手改生成的 HTML。
+
+执行 `node --test tests/studio.cjs` 运行回归测试。测试需要本机可解析的 playwright-core 和 Edge，其他 Chromium 路径可通过 EDGE_PATH 指定。
+
+## 素材
+
+- 录音归属与改动见 [audio/credits.md](audio/credits.md)。曲目详情和下载源在 [tracks.json](tracks.json)，用户也可在曲库内查看署名。
+- 中文语音为本机合成的口令和讲解，文本见 [audio/voice-text.json](audio/voice-text.json)。三组鼓机伴奏及演示编排为本项目制作。
+- 第三方代码、图标与字体许可见 [assets/licenses.txt](assets/licenses.txt)，随离线文件嵌入。

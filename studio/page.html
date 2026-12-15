@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101113"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iOSIgZmlsbD0iIzE1MTYxYiIvPjxnIHN0cm9rZT0iI2MwZmY0MyIgc3Ryb2tlLXdpZHRoPSI0LjUiPjxwYXRoIGQ9Ik03IDI0bDUtMTNNMTMgMzFsMTAtMjZNMjQgMjRsNS0xMyIvPjwvZz48L3N2Zz4="><title>GROOVE LAB · 律动训练馆</title><style>/*TYPE*//*STYLE*/</style></head>
+<body><div id="app">
+<header><div class="frame topline"><div class="brand" aria-label="GROOVE LAB"><span class="mark"><b></b><b></b><b></b></span>GROOVE<span>LAB</span></div>
+<nav id="tabs"><button data-tab="train" class="on"><i data-i="Activity"></i>律动训练</button><button data-tab="music"><i data-i="AudioLines"></i>音乐实验室</button><button data-tab="review"><i data-i="Clapperboard"></i>视频复盘</button><button data-tab="history"><i data-i="ChartNoAxesColumn"></i>训练记录</button></nav>
+<div class="tools"><button id="teach" class="borderbtn"><i data-i="Presentation"></i>课堂设置</button><button id="help" aria-label="训练帮助" class="icon"><i data-i="CircleHelp"></i></button></div></div></header>
+<main class="frame">
+<div id="train" class="page">
+<div class="stage" id="stage">
+ <div class="sky"></div><div class="gridfloor"></div><div class="word" id="word">BOUNCE</div>
+ <div class="orbit"><div class="ring"></div><div class="ring-in"></div><div id="pulse"></div><div class="shadow"></div></div>
+ <canvas id="avatar" aria-label="可左右拖动旋转的 3D 舞者"></canvas><canvas id="curve" hidden aria-label="跟随鼓点的起伏曲线"></canvas>
+ <div class="modebar"><button class="on" data-view="model"><i data-i="Box"></i>3D 示范</button><button data-view="wave"><i data-i="Spline"></i>律动轨迹</button><button data-view="human"><i data-i="UserRound"></i>真人参考</button></div>
+ <button class="glass" id="detail"><i data-i="Search"></i>难点拆解</button><button id="focus" class="icon glass" aria-label="全屏跟练" title="全屏跟练"><i data-i="Maximize"></i></button>
+ <div id="hud"><button id="rotate" class="glass"><i data-i="Orbit"></i><span id="angle">斜前方</span><i data-i="ChevronDown"></i></button><button class="glass icon" id="resetCam" aria-label="重置视角" title="重置视角"><i data-i="RotateCcw"></i></button></div>
+ <button class="glass" id="amp"><i data-i="SlidersHorizontal"></i>幅度<span id="ampText">标准</span></button>
+ <div class="stage-hint" id="hint"><i data-i="MoveHorizontal"></i> 拖动旋转视角</div>
+ <div id="veil" hidden><b id="veilText">试着自己跳</b><span id="veilSub">放下屏幕，听鼓点继续</span></div>
+ <div id="pre" hidden></div><div id="bigCue"></div><div id="miniCue"></div>
+</div>
+<aside class="lesson">
+ <div class="space"><span class="eyebrow"><i class="dot"></i> HIP HOP <b>/</b> <span id="kind">元素训练</span></span><button id="selectLesson" class="textbutton">选课 · 成品舞 <i data-i="ArrowLeftRight"></i></button></div>
+ <h1 id="title">Down Bounce</h1><h2 id="sub">加上脚步，律动不断</h2>
+ <div class="chapter"><div class="space"><b id="sequenceTitle">跟练步骤</b><span id="duration">4 段</span></div><div id="steps"></div></div>
+ <div class="tip" id="tip"><i data-i="Lightbulb"></i><p id="advice"></p></div>
+</aside></div>
+<section class="page panel" id="music" hidden><div class="space labtitle"><div><span class="eyebrow"><i class="dot"></i> BEAT LAB</span><h1>音乐实验室</h1></div><button class="borderbtn" id="back"><i data-i="ArrowLeft"></i>带回跟练</button></div>
+ <div class="mixline"><b id="beatTitle"></b><span>这里用可编辑鼓组。点格子编鼓，点轨道名称静音。</span><button class="textbutton" id="resetBeat"><i data-i="RotateCcw"></i>恢复原版</button></div>
+ <div id="mix"></div><div class="practiceRow"><button class="borderbtn" id="gap"><i data-i="AudioWaveform"></i>消失的八拍</button><p id="mixhint">每两组八拍静音一组，试着在鼓声回来时对上第一拍。</p></div>
+</section>
+<section id="review" class="page panel" hidden><div class="space labtitle"><div><span class="eyebrow"><i class="dot"></i> REPLAY</span><h1>视频复盘</h1></div><button class="borderbtn" id="pick"><i data-i="FolderOpen"></i>选择视频</button></div>
+ <input hidden id="file" type="file" accept="video/*" multiple><div id="emptyVid"><i data-i="Film"></i><h2>看看哪一拍开始掉了律动</h2><p>选择一段或多段练习视频，用慢放、镜像和片段循环对照动作。<br>视频只在本机播放，不会上传，也不会自动评分。</p><button class="primary" id="openVid">从本机选择</button></div><div id="replay" hidden><video id="video" playsinline controls></video><div class="videoOpts"><select id="files" aria-label="切换视频"></select><button id="mirror" class="borderbtn">镜像</button><select id="rate" aria-label="播放速度"><option value="1">正常速度</option><option value="0.75">0.75 倍</option><option value="0.5">0.5 倍</option><option value="0.25">0.25 倍</option></select><button class="borderbtn" id="from">设起点</button><button class="borderbtn" id="to">设终点</button><button id="unloop" class="borderbtn">清除区间</button><button id="closeVid" class="borderbtn">移除视频</button></div></div>
+</section>
+<section hidden id="history" class="page panel"><div class="space labtitle"><div><span class="eyebrow"><i class="dot"></i> PRACTICE LOG</span><h1>训练记录</h1></div><button class="textbutton" id="clear">清空记录</button></div><div id="loglist"></div></section>
+<section class="deck" id="deck"><div class="beatrow"><div id="counter"><span id="round">01</span><span id="total"> / 04 组</span></div><div id="beats"></div><button id="guide" title="开关数拍提示"><i data-i="Eye"></i><span>数拍</span></button></div>
+<div class="transport"><button id="track" title="选择跟练音乐" aria-label="选择跟练音乐"><div class="art"><div class="disc"></div><span>GL<span>.</span></span></div><span class="tracklabel"><b id="trackName">Pocket Loop</b><small id="style">Boom Bap</small></span><span id="musicBtn">换音乐</span><i data-i="ChevronsUpDown"></i></button>
+<div class="centerControls"><button class="icon" id="repeat" title="单段循环" aria-label="单段循环"><i data-i="Repeat1"></i></button><button class="icon skip" id="prev" title="上一段" aria-label="上一段"><i data-i="SkipBack"></i></button><button id="go" aria-label="开始跟练"><i data-i="Play"></i></button><button class="icon skip" id="next" title="下一段" aria-label="下一段"><i data-i="SkipForward"></i></button><button id="clicker" class="icon" title="节拍器" aria-label="节拍器"><i data-i="Timer"></i></button></div>
+<div class="rightControls"><div class="tempo"><button id="slower" class="icon" title="降低速度" aria-label="降低速度"><i data-i="Minus"></i></button><button id="speed" aria-label="设置速度"><b id="bpm">84</b> BPM</button><button id="faster" class="icon" title="提高速度" aria-label="提高速度"><i data-i="Plus"></i></button></div><div class="volume"><button class="icon" id="mute" title="静音" aria-label="静音"><i data-i="Volume2"></i></button><input id="vol" type="range" min="0" max="100" value="70" aria-label="音量"></div></div></div></section>
+</main><footer class="frame"><span>GROOVE LAB <b>/</b> HIP HOP FOUNDATIONS</span><div><kbd>Space</kbd> 播放 / 暂停 <kbd>←</kbd><kbd>→</kbd> 切换段落 <kbd>F</kbd> 全屏</div></footer>
+</div><dialog id="modal"><div class="space"><h2 id="modalTitle"></h2><button id="x" class="icon" aria-label="关闭"><i data-i="X"></i></button></div><div id="content"></div></dialog><div id="toast" role="status" hidden></div>
+<script>!/*THREE*/</script><script>/*ICONS*/
+/*MODEL*/
+/*SOUND*/
+/*JS*/</script></body></html>

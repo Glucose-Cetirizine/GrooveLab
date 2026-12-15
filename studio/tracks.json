@@ -1,0 +1,101 @@
+[
+  {
+    "title": "Griphop",
+    "style": "弦乐嘻哈",
+    "bpm": 90,
+    "counts": 128,
+    "note": "用军鼓找 2 和 4，弦乐再密也别抢拍。",
+    "color": "#b8fa55",
+    "start": 16,
+    "id": "USUAN1100413",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Griphop.mp3"
+  },
+  {
+    "title": "Vicious",
+    "style": "摇摆说唱",
+    "bpm": 80,
+    "counts": 128,
+    "note": "低音铺得很稳，试着让半拍稍微晚一点。",
+    "color": "#e9acff",
+    "start": 32,
+    "id": "USUAN1600026",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Vicious.mp3"
+  },
+  {
+    "title": "ZigZag",
+    "style": "吉他律动",
+    "bpm": 80,
+    "counts": 128,
+    "note": "用每次低音进来的位置提醒自己换重心。",
+    "color": "#ff9d6e",
+    "start": 16,
+    "id": "USUAN1600049",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/ZigZag.mp3"
+  },
+  {
+    "title": "Lewis and Dekalb",
+    "style": "南部 Trap",
+    "bpm": 72,
+    "counts": 128,
+    "note": "先忽略细密的高频，跟着大拍慢慢沉。",
+    "color": "#89c2ff",
+    "start": 16,
+    "id": "USUAN1600027",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lewis%20and%20Dekalb.mp3"
+  },
+  {
+    "title": "Slow Jam",
+    "style": "慢拍 R&B",
+    "bpm": 75,
+    "counts": 128,
+    "note": "把弹回来的过程拉长，别急着站直。",
+    "color": "#ffa8cd",
+    "start": 32,
+    "id": "USUAN1600015",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Slow%20Jam.mp3"
+  },
+  {
+    "title": "Flutey Funk",
+    "style": "长笛放克",
+    "bpm": 90,
+    "counts": 128,
+    "note": "让脚跟鼓点走，试着用手回应笛声。",
+    "color": "#63e3c0",
+    "start": 16,
+    "id": "USUAN1100519",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Flutey%20Funk.mp3"
+  },
+  {
+    "title": "Style Funk",
+    "style": "铜管放克",
+    "bpm": 100,
+    "counts": 128,
+    "note": "保持脚步简单，用短促的推手接重音。",
+    "color": "#ffd46f",
+    "start": 16,
+    "id": "USUAN1100058",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/StyleFunk.mp3"
+  },
+  {
+    "title": "Chill Wave",
+    "style": "电子律动",
+    "bpm": 100,
+    "counts": 128,
+    "note": "先跟低音走两轮，再挑战撤掉示范。",
+    "color": "#9da8ff",
+    "start": 32,
+    "id": "USUAN1600048",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chill%20Wave.mp3"
+  },
+  {
+    "title": "Funk Game Loop",
+    "style": "快拍放克",
+    "bpm": 105,
+    "counts": 80,
+    "note": "步子缩小，用肩和膝盖接住快拍。",
+    "color": "#ff966b",
+    "start": 8,
+    "id": "USUAN1100839",
+    "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funk%20Game%20Loop.mp3"
+  }
+]
