@@ -3,7 +3,7 @@
 <body><div id="app">
 <header><div class="frame topline"><div class="brand" aria-label="GROOVE LAB"><span class="mark"><b></b><b></b><b></b></span>GROOVE<span>LAB</span></div>
 <nav id="tabs"><button data-tab="train" class="on"><i data-i="Activity"></i>律动训练</button><button data-tab="music"><i data-i="AudioLines"></i>音乐实验室</button><button data-tab="review"><i data-i="Clapperboard"></i>视频复盘</button><button data-tab="history"><i data-i="ChartNoAxesColumn"></i>训练记录</button></nav>
-<div class="tools"><button id="feedback">提建议</button><button id="teach" class="borderbtn"><i data-i="Presentation"></i>课堂设置</button><button id="help" aria-label="训练帮助" class="icon"><i data-i="CircleHelp"></i></button></div></div></header>
+<div class="tools"><button id="feedback">提建议</button><button id="teach" class="borderbtn"><i data-i="Presentation"></i>课堂设置</button><button id="help" title="使用指南与关于我们" aria-label="使用指南与关于我们" class="icon"><i data-i="CircleHelp"></i></button></div></div></header>
 <main class="frame">
 <div id="train" class="page">
 <div class="stage" id="stage">
@@ -38,6 +38,38 @@
 <div class="rightControls"><div class="tempo"><button id="slower" class="icon" title="降低速度" aria-label="降低速度"><i data-i="Minus"></i></button><button id="speed" aria-label="设置速度"><b id="bpm">84</b> BPM</button><button id="faster" class="icon" title="提高速度" aria-label="提高速度"><i data-i="Plus"></i></button></div><div class="volume"><button class="icon" id="mute" title="静音" aria-label="静音"><i data-i="Volume2"></i></button><input id="vol" type="range" min="0" max="100" value="70" aria-label="音量"></div></div></div></section>
 </main><footer class="frame"><span>GROOVE LAB <b>/</b> HIP HOP FOUNDATIONS</span><div><kbd>Space</kbd> 播放 / 暂停 <kbd>←</kbd><kbd>→</kbd> 切换段落 <kbd>F</kbd> 全屏</div></footer>
 </div><dialog id="modal"><div class="space"><h2 id="modalTitle"></h2><button id="x" class="icon" aria-label="关闭"><i data-i="X"></i></button></div><div id="content"></div></dialog><div id="toast" role="status" hidden></div>
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+ <div class="entryShell">
+  <div class="entryBar space">
+   <div class="brand" aria-label="Groove Lab"><span class="mark"><b></b><b></b><b></b></span>GROOVE<span>LAB</span></div>
+   <button id="skipWelcome">跳过，直接练习 <i data-i="ChevronRight"></i></button>
+  </div>
+  <div id="entryBody">
+   <div class="entryCopy">
+    <div class="entryLabel" id="welcomeLabel"></div>
+    <h2 tabindex="-1" id="welcomeTitle"></h2>
+    <div id="introText">
+     <p>我们希望用 AI 帮助更多人拥有这种能力，过得更幸福。</p>
+     <p>对我们来说，跳舞就是其中一种方式。希望有一天，喜欢的音乐响起，身边没有老师，面前没有镜子，你也能自在地跳起来。</p>
+     <p>这就是我们做 Groove Lab 的原因。</p>
+    </div>
+    <div id="entryChoices"></div>
+    <div class="entryActions"><button id="welcomeBack">上一步</button><button class="primary" id="welcomeNext"></button></div>
+   </div>
+   <div id="introArt">
+    <div class="vinyl" aria-hidden="true"></div><div class="vinylLine" aria-hidden="true"></div>
+    <div id="introStage" aria-hidden="true"></div>
+    <button id="motionSwitch" class="icon"></button>
+   </div>
+  </div>
+  <div class="entryFoot space"><div id="welcomeProgress"></div><span>HIP HOP <b>/</b> 律动训练馆</span></div>
+ </div>
+</dialog>
+<aside id="tour" hidden aria-label="跟练引导">
+ <div class="space"><span id="tipCount"></span><button id="leaveTour">退出引导</button></div>
+ <div aria-live="polite"><h2 tabindex="-1" id="tipTitle"></h2><p id="tipText"></p></div>
+ <div class="space"><button id="tourBack">上一步</button><button id="tourNext" class="primary"></button></div>
+</aside>
 <!--ENGINE--><script>/*ICONS*/
 /*MODEL*/
 /*SOUND*/

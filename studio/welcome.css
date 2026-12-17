@@ -1,0 +1,84 @@
+/* A silent record sleeve for the first visit; all artwork uses the practice rig. */
+html:has(#welcome[open]){overflow:hidden}
+#welcome{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#101113;color:var(--txt);overscroll-behavior:contain}
+#welcome::backdrop{background:#101113;backdrop-filter:none}
+.entryShell{width:min(88%,1420px);min-height:100%;margin:auto;display:flex;flex-direction:column;isolation:isolate}
+.entryBar,.entryFoot{min-height:clamp(72px,11dvh,106px);border-bottom:1px solid #ffffff1c}
+.entryBar .brand{font-size:32px}.entryBar button{font-size:14px;color:#c2c6c9;min-height:44px}.entryBar button:hover,#welcomeBack:hover,#tour button:not(.primary):hover{color:var(--lime)}
+.entryBar button svg,.entryActions svg,#tourNext svg{width:16px;height:16px;stroke-width:2.5}
+#entryBody{flex:1;display:grid;align-items:center;grid-template-columns:55% 45%;padding:44px 0}
+.entryCopy{position:relative;z-index:1}
+.entryLabel{display:flex;align-items:center;gap:13px;color:#c7c9c8;font-size:13px;font-weight:600;letter-spacing:.12em}
+.entryLabel:before{content:'';width:28px;height:2px;background:var(--lime)}
+#welcomeTitle,#tipTitle{outline:none}
+#welcomeTitle{font-size:clamp(34px,4.25vw,68px);letter-spacing:-.045em;line-height:1.28;margin:24px 0 27px;white-space:nowrap}
+#welcomeTitle span{color:var(--lime)}
+#introText{max-width:min(33em,93%);font-size:clamp(15px,1.18vw,19px)}
+#introText p{line-height:1.85;color:#c1c4c8;text-wrap:pretty}#introText p+p{margin-top:12px}#introText p:last-child{color:#e8eae8}
+.entryActions{display:flex;align-items:center;gap:23px;margin-top:clamp(24px,4.6dvh,54px)}
+#welcomeNext{min-height:54px;gap:24px;padding:0 23px;font-size:16px;border-radius:12px}
+#welcomeBack,#tourBack,#leaveTour{color:#bbc0c7;min-height:40px}
+.entryFoot{min-height:clamp(62px,9dvh,90px);border-bottom:0;border-top:1px solid #ffffff1c;color:#999fa3;font-size:12px;letter-spacing:.12em}
+.entryFoot b{color:#575a61;margin:0 6px}
+#welcomeProgress,#welcomeProgress span{display:flex;align-items:center;gap:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#welcomeProgress span{gap:5px}#welcomeProgress i{width:45px;height:3px;background:#414343}#welcomeProgress i.lit{background:var(--lime)}
+#introArt{position:relative;isolation:isolate;aspect-ratio:1;width:100%;max-width:68dvh;justify-self:center}
+#introArt:before{content:'';position:absolute;inset:-9%;background:radial-gradient(circle,#a1ca4736 0%,#a6cc4f1f 43%,transparent 70%);z-index:-1}
+.vinyl,.vinylLine{position:absolute;border-radius:100%;inset:4%;border:1px solid #b7d88852}
+.vinyl{background:radial-gradient(ellipse,#a6d95877,#43502f66 49%,#15181588 70%),repeating-radial-gradient(circle,#c9ec8019 0 1px,transparent 1px 6px),conic-gradient(from 32deg,#161916,#515947,#131615 22%,#181d15 42%,#4c5740 55%,#121413 71%,#1a1d18);box-shadow:inset 0 0 0 5px #12150f,inset 0 0 0 6px #a1be675c}
+.vinyl:before,.vinyl:after{content:'';position:absolute;border-radius:50%}
+.vinyl:before{inset:16%;background:var(--lime);box-shadow:0 0 0 8px #1b221acc,0 0 0 9px #c0ff43a6}
+.vinyl:after{inset:19%;border:1px solid #0e221637}
+.vinylLine{inset:0;border-style:dashed;border-color:#c0ff4350;mask-image:linear-gradient(115deg,#000 20%,transparent 54%,#000 85%)}
+#introStage{position:absolute;inset:-6% -3% -3%;pointer-events:none}
+#introStage:before{content:'';position:absolute;bottom:3%;left:16%;width:68%;height:10%;background:radial-gradient(ellipse,#000c,transparent 70%)}
+#introStage #avatar{pointer-events:none;filter:drop-shadow(4px 10px 9px #0c120e59)}
+#motionSwitch{position:absolute;bottom:1%;right:0;color:#c7cabc;background:#1a1c1ae6;border:1px solid #ffffff30}
+#motionSwitch svg{width:15px;fill:currentColor}
+#welcome:not([data-page="0"]) #entryBody{grid-template-columns:1fr;width:min(100%,820px);margin:auto}
+#welcome:not([data-page="0"]) #welcomeTitle{font-size:clamp(28px,3.1vw,46px);white-space:normal}
+#entryChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#entryChoices button{background:#1a1c1e;min-height:72px;justify-content:space-between;padding:16px 20px;text-align:left;font-size:16px;border:1px solid #343637;border-radius:14px}
+#entryChoices small{display:block;margin-top:6px;color:#b7babe;font-size:13px}
+#entryChoices i{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:6px;border:1px solid #62666a}
+#entryChoices svg{visibility:hidden;width:15px;height:15px;stroke-width:3}
+#entryChoices button[aria-pressed=true]{background:#20271a;border-color:var(--lime);color:var(--lime)}
+#entryChoices [aria-pressed=true] i{background:var(--lime);border-color:var(--lime);color:#101113}
+#entryChoices [aria-pressed=true] svg{visibility:visible}
+#welcome[data-page="2"] #entryChoices i{border-radius:50%}
+#welcome:not([data-page="0"]) .entryActions{justify-content:space-between}
+/* The highlighted item remains the real, accessible control. */
+.guided{outline:3px solid var(--lime)!important;outline-offset:3px;box-shadow:0 0 24px #bbfa403b!important}
+#tour{position:fixed;z-index:85;width:min(350px,100% - 28px);max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #565e48;background:#20231f;box-shadow:0 10px 36px #0009;padding:8px 18px 14px;border-radius:18px}
+#tour h2{font-size:19px;line-height:1.5;margin:1px 0 5px}#tipCount{color:var(--lime);font-size:12px;letter-spacing:.06em;font-weight:600}
+#tipText{font-size:14px;line-height:1.65;color:#d1d4ce;margin-bottom:13px}#leaveTour{font-size:13px}
+#tourBack:disabled{visibility:hidden}#tourNext{min-height:40px}
+.big #tour,body:has(#modal[open]) #tour{display:none}
+@media(max-width:860px){
+ .entryShell{width:min(89%,600px)}.entryBar{min-height:66px}.entryBar .brand{font-size:25px}.entryBar button{font-size:13px;gap:3px}
+ #entryBody{grid-template-columns:100%;padding:26px 0;align-content:center;gap:24px}
+ #introArt{grid-row:1;max-width:min(35dvh,80%)}#motionSwitch{right:-8%}
+ .entryLabel{font-size:11px;gap:9px}.entryLabel:before{width:21px}
+ #welcomeTitle{font-size:clamp(25px,7.96vw,48px);margin:14px 0 16px}
+ #introText{font-size:clamp(14px,3.7vw,16px);max-width:none}#introText p{line-height:1.7}#introText p+p{margin-top:8px}
+ .entryActions{margin-top:23px}#welcomeNext{width:100%;min-height:50px;font-size:15px;gap:16px}
+ #welcome:not([data-page="0"]) #welcomeNext{width:auto;min-width:56%;padding:0 12px;gap:5px}
+ .entryFoot{font-size:10px;min-height:53px}#welcomeProgress i{width:24px}#welcomeProgress{gap:7px}.entryFoot b{margin:0 2px}
+ #entryChoices{grid-template-columns:1fr;gap:9px}#entryChoices button{font-size:15px;padding:11px 14px;min-height:53px}#entryChoices small{font-size:12px;margin-top:4px}
+ #welcome:not([data-page="0"]) #welcomeTitle{font-size:clamp(21px,6.3vw,32px);margin:15px 0 21px}
+ #tour{padding:4px 15px 12px}#tour h2{font-size:17px}#tipText{margin-bottom:10px}
+}
+@media(max-width:860px) and (max-height:750px){
+ #introArt{max-width:28dvh}#entryBody{padding:18px 0;gap:18px}.entryBar{min-height:55px}.entryFoot{min-height:43px}
+}
+
+@media(min-width:761px) and (max-width:1120px){#tour{width:316px}}
+@media(max-width:760px) and (max-height:740px){
+ body:has(#tour:not([hidden])[data-tip="go"]) .stage,body:has(#tour:not([hidden])[data-tip="solo"]) .stage{height:clamp(220px,100dvh - 408px,322px)}
+ #tour{padding:2px 13px 10px}#tour h2{font-size:16px}#tipText{font-size:13px;line-height:1.5;margin-bottom:7px}
+ #leaveTour{min-height:32px}
+}
+@media(max-width:860px) and (max-height:630px){
+ #introArt{max-width:23dvh}#entryBody{padding:12px 0;gap:14px}#welcomeTitle{margin:10px 0 12px}.entryActions{margin-top:15px}#welcomeNext{min-height:45px}
+ #entryChoices button{min-height:46px;padding:8px 12px}#entryChoices small{margin-top:2px}
+}

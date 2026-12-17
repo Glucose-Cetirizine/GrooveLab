@@ -99,7 +99,7 @@ function enhanceWeb(){
    const detail=upgrade(studyCanvas);
    if(detail){detailRenderer=detail.render;studyCanvas=detail.next}
   }
-  draw();paintStudy();
+  draw();paintStudy();onboarding.refresh();
  };
  document.head.append(script);
  if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});

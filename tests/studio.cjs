@@ -6,7 +6,7 @@ const {chromium}=require('playwright-core');
 const file=pathToFileURL(path.resolve(__dirname,'../docs/prototype/GrooveLab.html')).href;
 async function check(t,fn){
  const browser=await chromium.launch({headless:true,executablePath:process.env.EDGE_PATH||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
- t.after(()=>browser.close());const p=await browser.newPage({viewport:{width:1280,height:720}});const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);await p.goto(file);await fn(p);assert.deepEqual(errors,[]);
+ t.after(()=>browser.close());const p=await browser.newPage({viewport:{width:1280,height:720}});const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);await p.goto(file);await p.click('#skipWelcome');await fn(p);assert.deepEqual(errors,[]);
 }
 test('recordings, preview, count-in, speed, and return from mixer',t=>check(t,async p=>{
  assert.ok(await p.evaluate(()=>songs.length>=9));await p.click('#track');assert.ok(await p.locator('[data-song]').count()>=9);

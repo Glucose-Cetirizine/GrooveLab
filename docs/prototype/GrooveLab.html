@@ -91,11 +91,96 @@ dialog.coursePicker{width:min(960px,96vw);padding:24px 26px;background:#191a1e;o
 @media(max-width:970px){.tools #teach svg{display:none}#feedback{font-size:13px;padding:0 3px}}
 @media(max-width:390px){header .tools{gap:2px}.tools .borderbtn{padding:0 7px}.tools #help{width:31px}.brand{font-size:22px}.brand .mark{margin-right:8px}}
 @media(max-width:355px){.brand .mark{display:none}.tools .borderbtn{padding:0 5px}}
+
+/* A silent record sleeve for the first visit; all artwork uses the practice rig. */
+html:has(#welcome[open]){overflow:hidden}
+#welcome{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#101113;color:var(--txt);overscroll-behavior:contain}
+#welcome::backdrop{background:#101113;backdrop-filter:none}
+.entryShell{width:min(88%,1420px);min-height:100%;margin:auto;display:flex;flex-direction:column;isolation:isolate}
+.entryBar,.entryFoot{min-height:clamp(72px,11dvh,106px);border-bottom:1px solid #ffffff1c}
+.entryBar .brand{font-size:32px}.entryBar button{font-size:14px;color:#c2c6c9;min-height:44px}.entryBar button:hover,#welcomeBack:hover,#tour button:not(.primary):hover{color:var(--lime)}
+.entryBar button svg,.entryActions svg,#tourNext svg{width:16px;height:16px;stroke-width:2.5}
+#entryBody{flex:1;display:grid;align-items:center;grid-template-columns:55% 45%;padding:44px 0}
+.entryCopy{position:relative;z-index:1}
+.entryLabel{display:flex;align-items:center;gap:13px;color:#c7c9c8;font-size:13px;font-weight:600;letter-spacing:.12em}
+.entryLabel:before{content:'';width:28px;height:2px;background:var(--lime)}
+#welcomeTitle,#tipTitle{outline:none}
+#welcomeTitle{font-size:clamp(34px,4.25vw,68px);letter-spacing:-.045em;line-height:1.28;margin:24px 0 27px;white-space:nowrap}
+#welcomeTitle span{color:var(--lime)}
+#introText{max-width:min(33em,93%);font-size:clamp(15px,1.18vw,19px)}
+#introText p{line-height:1.85;color:#c1c4c8;text-wrap:pretty}#introText p+p{margin-top:12px}#introText p:last-child{color:#e8eae8}
+.entryActions{display:flex;align-items:center;gap:23px;margin-top:clamp(24px,4.6dvh,54px)}
+#welcomeNext{min-height:54px;gap:24px;padding:0 23px;font-size:16px;border-radius:12px}
+#welcomeBack,#tourBack,#leaveTour{color:#bbc0c7;min-height:40px}
+.entryFoot{min-height:clamp(62px,9dvh,90px);border-bottom:0;border-top:1px solid #ffffff1c;color:#999fa3;font-size:12px;letter-spacing:.12em}
+.entryFoot b{color:#575a61;margin:0 6px}
+#welcomeProgress,#welcomeProgress span{display:flex;align-items:center;gap:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#welcomeProgress span{gap:5px}#welcomeProgress i{width:45px;height:3px;background:#414343}#welcomeProgress i.lit{background:var(--lime)}
+#introArt{position:relative;isolation:isolate;aspect-ratio:1;width:100%;max-width:68dvh;justify-self:center}
+#introArt:before{content:'';position:absolute;inset:-9%;background:radial-gradient(circle,#a1ca4736 0%,#a6cc4f1f 43%,transparent 70%);z-index:-1}
+.vinyl,.vinylLine{position:absolute;border-radius:100%;inset:4%;border:1px solid #b7d88852}
+.vinyl{background:radial-gradient(ellipse,#a6d95877,#43502f66 49%,#15181588 70%),repeating-radial-gradient(circle,#c9ec8019 0 1px,transparent 1px 6px),conic-gradient(from 32deg,#161916,#515947,#131615 22%,#181d15 42%,#4c5740 55%,#121413 71%,#1a1d18);box-shadow:inset 0 0 0 5px #12150f,inset 0 0 0 6px #a1be675c}
+.vinyl:before,.vinyl:after{content:'';position:absolute;border-radius:50%}
+.vinyl:before{inset:16%;background:var(--lime);box-shadow:0 0 0 8px #1b221acc,0 0 0 9px #c0ff43a6}
+.vinyl:after{inset:19%;border:1px solid #0e221637}
+.vinylLine{inset:0;border-style:dashed;border-color:#c0ff4350;mask-image:linear-gradient(115deg,#000 20%,transparent 54%,#000 85%)}
+#introStage{position:absolute;inset:-6% -3% -3%;pointer-events:none}
+#introStage:before{content:'';position:absolute;bottom:3%;left:16%;width:68%;height:10%;background:radial-gradient(ellipse,#000c,transparent 70%)}
+#introStage #avatar{pointer-events:none;filter:drop-shadow(4px 10px 9px #0c120e59)}
+#motionSwitch{position:absolute;bottom:1%;right:0;color:#c7cabc;background:#1a1c1ae6;border:1px solid #ffffff30}
+#motionSwitch svg{width:15px;fill:currentColor}
+#welcome:not([data-page="0"]) #entryBody{grid-template-columns:1fr;width:min(100%,820px);margin:auto}
+#welcome:not([data-page="0"]) #welcomeTitle{font-size:clamp(28px,3.1vw,46px);white-space:normal}
+#entryChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#entryChoices button{background:#1a1c1e;min-height:72px;justify-content:space-between;padding:16px 20px;text-align:left;font-size:16px;border:1px solid #343637;border-radius:14px}
+#entryChoices small{display:block;margin-top:6px;color:#b7babe;font-size:13px}
+#entryChoices i{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:6px;border:1px solid #62666a}
+#entryChoices svg{visibility:hidden;width:15px;height:15px;stroke-width:3}
+#entryChoices button[aria-pressed=true]{background:#20271a;border-color:var(--lime);color:var(--lime)}
+#entryChoices [aria-pressed=true] i{background:var(--lime);border-color:var(--lime);color:#101113}
+#entryChoices [aria-pressed=true] svg{visibility:visible}
+#welcome[data-page="2"] #entryChoices i{border-radius:50%}
+#welcome:not([data-page="0"]) .entryActions{justify-content:space-between}
+/* The highlighted item remains the real, accessible control. */
+.guided{outline:3px solid var(--lime)!important;outline-offset:3px;box-shadow:0 0 24px #bbfa403b!important}
+#tour{position:fixed;z-index:85;width:min(350px,100% - 28px);max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #565e48;background:#20231f;box-shadow:0 10px 36px #0009;padding:8px 18px 14px;border-radius:18px}
+#tour h2{font-size:19px;line-height:1.5;margin:1px 0 5px}#tipCount{color:var(--lime);font-size:12px;letter-spacing:.06em;font-weight:600}
+#tipText{font-size:14px;line-height:1.65;color:#d1d4ce;margin-bottom:13px}#leaveTour{font-size:13px}
+#tourBack:disabled{visibility:hidden}#tourNext{min-height:40px}
+.big #tour,body:has(#modal[open]) #tour{display:none}
+@media(max-width:860px){
+ .entryShell{width:min(89%,600px)}.entryBar{min-height:66px}.entryBar .brand{font-size:25px}.entryBar button{font-size:13px;gap:3px}
+ #entryBody{grid-template-columns:100%;padding:26px 0;align-content:center;gap:24px}
+ #introArt{grid-row:1;max-width:min(35dvh,80%)}#motionSwitch{right:-8%}
+ .entryLabel{font-size:11px;gap:9px}.entryLabel:before{width:21px}
+ #welcomeTitle{font-size:clamp(25px,7.96vw,48px);margin:14px 0 16px}
+ #introText{font-size:clamp(14px,3.7vw,16px);max-width:none}#introText p{line-height:1.7}#introText p+p{margin-top:8px}
+ .entryActions{margin-top:23px}#welcomeNext{width:100%;min-height:50px;font-size:15px;gap:16px}
+ #welcome:not([data-page="0"]) #welcomeNext{width:auto;min-width:56%;padding:0 12px;gap:5px}
+ .entryFoot{font-size:10px;min-height:53px}#welcomeProgress i{width:24px}#welcomeProgress{gap:7px}.entryFoot b{margin:0 2px}
+ #entryChoices{grid-template-columns:1fr;gap:9px}#entryChoices button{font-size:15px;padding:11px 14px;min-height:53px}#entryChoices small{font-size:12px;margin-top:4px}
+ #welcome:not([data-page="0"]) #welcomeTitle{font-size:clamp(21px,6.3vw,32px);margin:15px 0 21px}
+ #tour{padding:4px 15px 12px}#tour h2{font-size:17px}#tipText{margin-bottom:10px}
+}
+@media(max-width:860px) and (max-height:750px){
+ #introArt{max-width:28dvh}#entryBody{padding:18px 0;gap:18px}.entryBar{min-height:55px}.entryFoot{min-height:43px}
+}
+
+@media(min-width:761px) and (max-width:1120px){#tour{width:316px}}
+@media(max-width:760px) and (max-height:740px){
+ body:has(#tour:not([hidden])[data-tip="go"]) .stage,body:has(#tour:not([hidden])[data-tip="solo"]) .stage{height:clamp(220px,100dvh - 408px,322px)}
+ #tour{padding:2px 13px 10px}#tour h2{font-size:16px}#tipText{font-size:13px;line-height:1.5;margin-bottom:7px}
+ #leaveTour{min-height:32px}
+}
+@media(max-width:860px) and (max-height:630px){
+ #introArt{max-width:23dvh}#entryBody{padding:12px 0;gap:14px}#welcomeTitle{margin:10px 0 12px}.entryActions{margin-top:15px}#welcomeNext{min-height:45px}
+ #entryChoices button{min-height:46px;padding:8px 12px}#entryChoices small{margin-top:2px}
+}
 </style></head>
 <body><div id="app">
 <header><div class="frame topline"><div class="brand" aria-label="GROOVE LAB"><span class="mark"><b></b><b></b><b></b></span>GROOVE<span>LAB</span></div>
 <nav id="tabs"><button data-tab="train" class="on"><i data-i="Activity"></i>律动训练</button><button data-tab="music"><i data-i="AudioLines"></i>音乐实验室</button><button data-tab="review"><i data-i="Clapperboard"></i>视频复盘</button><button data-tab="history"><i data-i="ChartNoAxesColumn"></i>训练记录</button></nav>
-<div class="tools"><button id="feedback">提建议</button><button id="teach" class="borderbtn"><i data-i="Presentation"></i>课堂设置</button><button id="help" aria-label="训练帮助" class="icon"><i data-i="CircleHelp"></i></button></div></div></header>
+<div class="tools"><button id="feedback">提建议</button><button id="teach" class="borderbtn"><i data-i="Presentation"></i>课堂设置</button><button id="help" title="使用指南与关于我们" aria-label="使用指南与关于我们" class="icon"><i data-i="CircleHelp"></i></button></div></div></header>
 <main class="frame">
 <div id="train" class="page">
 <div class="stage" id="stage">
@@ -130,6 +215,38 @@ dialog.coursePicker{width:min(960px,96vw);padding:24px 26px;background:#191a1e;o
 <div class="rightControls"><div class="tempo"><button id="slower" class="icon" title="降低速度" aria-label="降低速度"><i data-i="Minus"></i></button><button id="speed" aria-label="设置速度"><b id="bpm">84</b> BPM</button><button id="faster" class="icon" title="提高速度" aria-label="提高速度"><i data-i="Plus"></i></button></div><div class="volume"><button class="icon" id="mute" title="静音" aria-label="静音"><i data-i="Volume2"></i></button><input id="vol" type="range" min="0" max="100" value="70" aria-label="音量"></div></div></div></section>
 </main><footer class="frame"><span>GROOVE LAB <b>/</b> HIP HOP FOUNDATIONS</span><div><kbd>Space</kbd> 播放 / 暂停 <kbd>←</kbd><kbd>→</kbd> 切换段落 <kbd>F</kbd> 全屏</div></footer>
 </div><dialog id="modal"><div class="space"><h2 id="modalTitle"></h2><button id="x" class="icon" aria-label="关闭"><i data-i="X"></i></button></div><div id="content"></div></dialog><div id="toast" role="status" hidden></div>
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+ <div class="entryShell">
+  <div class="entryBar space">
+   <div class="brand" aria-label="Groove Lab"><span class="mark"><b></b><b></b><b></b></span>GROOVE<span>LAB</span></div>
+   <button id="skipWelcome">跳过，直接练习 <i data-i="ChevronRight"></i></button>
+  </div>
+  <div id="entryBody">
+   <div class="entryCopy">
+    <div class="entryLabel" id="welcomeLabel"></div>
+    <h2 tabindex="-1" id="welcomeTitle"></h2>
+    <div id="introText">
+     <p>我们希望用 AI 帮助更多人拥有这种能力，过得更幸福。</p>
+     <p>对我们来说，跳舞就是其中一种方式。希望有一天，喜欢的音乐响起，身边没有老师，面前没有镜子，你也能自在地跳起来。</p>
+     <p>这就是我们做 Groove Lab 的原因。</p>
+    </div>
+    <div id="entryChoices"></div>
+    <div class="entryActions"><button id="welcomeBack">上一步</button><button class="primary" id="welcomeNext"></button></div>
+   </div>
+   <div id="introArt">
+    <div class="vinyl" aria-hidden="true"></div><div class="vinylLine" aria-hidden="true"></div>
+    <div id="introStage" aria-hidden="true"></div>
+    <button id="motionSwitch" class="icon"></button>
+   </div>
+  </div>
+  <div class="entryFoot space"><div id="welcomeProgress"></div><span>HIP HOP <b>/</b> 律动训练馆</span></div>
+ </div>
+</dialog>
+<aside id="tour" hidden aria-label="跟练引导">
+ <div class="space"><span id="tipCount"></span><button id="leaveTour">退出引导</button></div>
+ <div aria-live="polite"><h2 tabindex="-1" id="tipTitle"></h2><p id="tipText"></p></div>
+ <div class="space"><button id="tourBack">上一步</button><button id="tourNext" class="primary"></button></div>
+</aside>
 <script>!/**
  * @license
  * Copyright 2010-2023 Three.js Authors
@@ -729,7 +846,8 @@ function motion(b,s){
  return pose;
 }
 function wave(b){let c=$('curve'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,2);if(!w||!h)return;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);let cw=w/(w<530?3.5:5),cx=w*.46,y=t=>{const p=phrasePose(t,idxAt(b));return h*(.475+((p.signal??p.dip)-.52)*.38)};ctx.font='600 14px Barlow,Microsoft YaHei';ctx.textAlign='center';for(let i=Math.floor(b)-3;i<b+4;i++){let x=cx+(i-b)*cw;ctx.strokeStyle='#ffffff22';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,h*.23);ctx.lineTo(x,h*.735);ctx.stroke();ctx.fillStyle='#e5e6ec';ctx.fillText(mod(i,8)+1,x,h*.79);ctx.fillStyle='#ffffff88';ctx.fillText('&',x+cw/2,h*.79)}ctx.beginPath();for(let x=0;x<w;x+=2){ctx.lineTo(x,y(b+(x-cx)/cw))}let grad=ctx.createLinearGradient(0,0,w,0);grad.addColorStop(0,'#c0ff4377');grad.addColorStop(.46,'#c0ff43');grad.addColorStop(.461,'#c9d2e699');grad.addColorStop(1,'#c9d2e645');ctx.strokeStyle=grad;ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#c0ff43';ctx.shadowBlur=27;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(cx,y(b),12,0,2*Math.PI);ctx.fill();ctx.shadowBlur=0;ctx.fillText(course===1?'正拍上弹':exercises[keyAt(idxAt(b))]?(phrasePose(b,idxAt(b)).signal!=null?'局部动作轨迹':'身体起伏'):'正拍下沉',cx,h*.26-12)}
-function draw(){if(tab!=='train'&&tab!=='music')return;let lab=tab==='music',raw=locationNow(),count=raw<-.001&&raw>=-4.5,preCount=raw<0;
+function draw(){if($('welcome').open||tab!=='train'&&tab!=='music')return;let lab=tab==='music',raw=locationNow(),count=raw<-.001&&raw>=-4.5,preCount=raw<0;
+ if(run&&!lab&&onboarding.finishEight(raw))return;
  if(run&&!lab&&!loop&&raw>=4*nbeats()){endSession();return}
  let b=raw<0?pickup:raw;if(loop&&!lab)b=wrapPos(b);let s=idxAt(b),k=Math.floor(b)%8,r=Math.floor(b/8)%rounds,free=!lab&&!isDance()&&s===3,quiet=lab&&gap&&Math.floor(b/8)%3===2,masked=free||quiet||!guide;
  if(!lab){let showModel=view==='model'&&!free;$('avatar').hidden=!showModel;$('curve').hidden=showModel||free;$('hud').hidden=!showModel;$('amp').hidden=free;$('hint').hidden=run||free||!showModel;$('veil').hidden=!free;toggleClass('stage','veiled',free);$('pre').hidden=!preCount;if(preCount)$('pre').textContent=Math.ceil(Math.min(4,-raw));let p=motion(b,s);if(!free){if(showModel&&dancer)dancer(p);else wave(b)}$('pulse').style.opacity=free?'0':(.25+.71*p.dip).toFixed(2);
@@ -932,6 +1050,191 @@ function paintStudy(){
  $('beatNote').textContent=phrase[3][Math.floor(beat/2)];
 }
 
+// The welcome screen borrows the live renderer. No second WebGL context or audio clock.
+const onboarding=(()=>{
+ const screen=$('welcome'),tour=$('tour'),store='groove.welcome.v1';
+ const needs={
+  beat:['能听见鼓点，身体却跟不上','first','go'],steps:['一迈步，律动就断了','steps','detail'],
+  solo:['跟着会跳，自己跳就乱','first','solo'],song:['换一首歌就跟不上','party','track'],
+  look:['看不清动作的细节','first','detail'],film:['拍了视频，不知道怎么看','first','review']
+ };
+ const roles={
+  beginner:['零基础爱好者','从下沉和回弹开始','first','stage go detail selectLesson'],
+  dancer:['有基础的舞者','拆动作，换音乐练','party','go detail track selectLesson solo'],
+  exam:['艺考生','控速、独立练习和复盘','time','go speed detail selectLesson solo review'],
+  teacher:['舞蹈老师','分段讲解与课堂示范','steps','teach detail speed selectLesson go'],
+  free:['自由练习','自己挑动作和伴奏','','selectLesson track go']
+ };
+ let role='beginner',selected=[],seen=false;
+ try{
+  const saved=JSON.parse(localStorage.getItem(store));
+  if(saved){seen=true;if(Object.hasOwn(roles,saved.role))role=saved.role;
+   if(Array.isArray(saved.selected))selected=[...new Set(saved.selected.filter(k=>typeof k==='string'&&Object.hasOwn(needs,k)))]}
+ }catch{}
+ function remember(){
+  seen=true;try{localStorage.setItem(store,JSON.stringify({role,selected}))}catch{}
+ }
+ let page=0,moving=false,animation=0,lastFrame=0;
+ function preview(t=0){
+  if(!screen.open||page!==0||!dancer)return;
+  if(!t||t-lastFrame>=40){
+   if(t)lastFrame=t;
+   const pose=scorePose({id:'reebok',extra:true},lastFrame/750+.35);
+   pose.yaw=-.36;pose.crop='full';dancer(pose);
+  }
+  if(moving)animation=requestAnimationFrame(preview);
+ }
+ function motionMode(play){
+  moving=play;cancelAnimationFrame(animation);
+  $('motionSwitch').innerHTML=icon(play?'Pause':'Play');
+  $('motionSwitch').setAttribute('aria-label',play?'暂停舞者':'播放舞者');
+  preview();
+ }
+ bind('motionSwitch',()=>motionMode(!moving));
+ function introPage(n){
+  page=n;screen.dataset.page=n;
+  $('introText').hidden=$('introArt').hidden=n!==0;
+  $('entryChoices').hidden=n===0;$('welcomeBack').hidden=n===0;
+  $('skipWelcome').innerHTML=(seen?'返回训练馆':'跳过，直接练习')+icon('ChevronRight');
+  $('welcomeLabel').textContent=['OUILLON WORKS　/　我们的理念','可多选　/　按第一项选择推荐路线','练习方式　/　以后可以再选'][n];
+  $('welcomeTitle').innerHTML=['<span>好好生活，</span><br>是一种值得学习的能力。','练舞时，哪里最让你犯难？','今天，想怎么练？'][n];
+  $('welcomeNext').innerHTML=['开启我的律动之旅','下一步，选练习方式','开始使用引导'][n]+icon('ChevronRight');
+  $('welcomeProgress').innerHTML=two(n+1)+'<span>'+[0,1,2].map(i=>'<i class="'+(i<=n?'lit':'')+'"></i>').join('')+'</span>03';
+  const choices=$('entryChoices');choices.replaceChildren();
+  if(!n){
+   $('motionSwitch').hidden=!dancer;
+   if(dancer){$('introStage').append($('avatar'));$('avatar').hidden=false;motionMode(!matchMedia('(prefers-reduced-motion: reduce)').matches)}
+  }else{
+   cancelAnimationFrame(animation);
+   const multi=n===1;
+   for(const [key,[name,desc]] of Object.entries(multi?needs:roles)){
+    const btn=document.createElement('button');btn.dataset[multi?'need':'role']=key;
+    btn.innerHTML='<span>'+name+(multi?'':'<small>'+desc+'</small>')+'</span><i>'+icon('Check')+'</i>';
+    btn.setAttribute('aria-pressed',multi?selected.includes(key):role===key);
+    btn.onclick=()=>{
+     if(multi){selected=selected.includes(key)?selected.filter(k=>k!==key):[...selected,key]}
+     else{role=key;for(const b of choices.children)b.setAttribute('aria-pressed',false)}
+     btn.setAttribute('aria-pressed',!multi||selected.includes(key));
+    };
+    choices.append(btn);
+   }
+  }
+  screen.scrollTop=0;$('welcomeTitle').focus({preventScroll:true});
+ }
+ function show(n){
+  if($('modal').open)closeModal();
+  screen.showModal();introPage(n);
+ }
+ function dismiss(){
+  cancelAnimationFrame(animation);
+  if($('introStage').contains($('avatar')))$('stage').insertBefore($('avatar'),$('curve'));
+  screen.close();draw();
+ }
+ function skip(){remember();dismiss()}
+ screen.oncancel=e=>{e.preventDefault();skip()};bind('skipWelcome',skip);
+ bind('welcomeBack',()=>introPage(page-1));
+ bind('welcomeNext',()=>{if(page<2)introPage(page+1);else start()});
+
+ // Each step points to an existing control. The controls and their dialogs stay live.
+ const tips={
+  stage:['#stage','先看身体怎么弹','左右拖动舞者，转到侧面。看腰带的位置，别只盯着脚。'],
+  go:['#go','跟着跳一个八拍','点播放，听四拍预备。数到 1 往下沉，数到 2 之前弹回来。练完八拍会停。'],
+  detail:['#detail','看清两拍之间的动作','点「难点拆解」，依次点 1、&、2。切到髋膝，看身体什么时候弹回来。'],
+  speed:['#speed','给自己慢一点的速度','点 BPM，试试 75。能稳稳跟上，再用加号一点点提速。'],
+  track:['#track','换首歌，保持同样的速度','点曲名，试听另一首歌。先不选「用曲目原速」，听听同一个动作落在哪儿。'],
+  selectLesson:['#selectLesson','选一节基本功','点「基本功库」挑一节课。可以搜动作，也可以点星标收藏。'],
+  solo:['[data-step="3"]','把目光从屏幕移开','点第四段「撤掉示范」，再点播放。没有舞者和数字，你还找得到下一轮的 1 吗？'],
+  review:['[data-tab="review"]','看看哪一拍乱了','点「视频复盘」，慢放自己拍的片段，看看换脚时膝盖有没有突然站直。视频留在本机，不自动评分。练完可在「训练记录」回看自评。'],
+  teach:['#teach','给全班多留几轮','点「课堂设置」，调整每段组数或打开单段循环。先练同一段，再用大屏带全班跳。']
+ };
+ let order=[],step=0,highlight=null,soloReady=false;
+ function start(){
+  remember();dismiss();route('train');pickCourse(0);
+  const primary=selected[0];practicePath=primary?needs[primary][1]:roles[role][2];
+  const base=roles[role][3].split(' ');
+  order=[...new Set([...base,...selected.map(k=>needs[k][2])])];
+  if(selected.includes('song')&&!order.includes('speed'))order.splice(order.indexOf('track'),0,'speed');
+  if(order.includes('solo')){order=order.filter(k=>k!=='solo');order.push('solo')}
+  step=0;tour.hidden=false;present();
+ }
+ function locate(){
+  if(tour.hidden||$('modal').open||inClass)return;
+  const key=soloReady?'go':order[step];
+  highlight?.classList.remove('guided');highlight=document.querySelector(tips[key][0]);
+  highlight.classList.add('guided');
+  const mobile=innerWidth<=760,gap=14,w=tour.offsetWidth,h=tour.offsetHeight;
+  // Leave all eight beats and the dancer visible during the sample. On phones the
+  // practice controls sit below the dancer, not alongside it as on a laptop.
+  if(key==='go'||key==='stage'){
+   const stage=$('stage'),deck=$('deck');
+   if(mobile){
+    const bottom=(key==='go'?deck:stage).getBoundingClientRect().bottom;
+    window.scrollBy(0,Math.max(bottom+h+2*gap-innerHeight,stage.getBoundingClientRect().top-gap));
+    tour.style.left=(innerWidth-w)/2+'px';tour.style.top=Math.max(gap,innerHeight-h-gap)+'px';
+   }else{
+    stage.scrollIntoView({block:'start',behavior:'instant'});
+    const lesson=document.querySelector('.lesson').getBoundingClientRect();
+    tour.style.left=(lesson.left+(lesson.width-w)/2)+'px';
+    tour.style.top=clamp(lesson.bottom-h-24,gap,innerHeight-h-gap)+'px';
+   }
+   return;
+  }
+  highlight.scrollIntoView({block:'center',behavior:'instant'});
+  const a=highlight.getBoundingClientRect();
+  const side=!mobile&&Math.max(a.left,innerWidth-a.right)>w+gap*2;
+  const x=side?(a.left>innerWidth-a.right?a.left-w-gap:a.right+gap):clamp((a.left+a.right-w)/2,gap,innerWidth-w-gap);
+  const y=side?(a.top+a.bottom-h)/2:['detail','review','teach'].includes(key)?innerHeight-h-gap:a.top>h+2*gap?a.top-h-gap:a.bottom+gap;
+  tour.style.left=x+'px';tour.style.top=clamp(y,gap,innerHeight-h-gap)+'px';
+ }
+ function present(){
+  pause();player.pause();route('train');
+  const key=order[step],val=tips[key];tour.dataset.tip=key;soloReady=false;
+  let title=val[1],text=val[2];
+  if(key==='go'){jump(0);if(course!==0)text='点播放，听四拍预备。跟着示范做「'+courses[course][4][0]+'」，练完八拍会停。'}
+  if(key==='stage'&&!dancer)text='观察轨迹。数字拍下沉，两个数字之间弹回来。';
+  if(key==='detail'&&selected.includes('look'))text='点「难点拆解」，选一个部位，点 0.25× 慢放。再点 &，看清两拍之间的动作。';
+  if(key==='detail'&&selected.includes('steps')&&!isDance()){
+   jump(1);title='换重心时，律动别断';text='点「难点拆解」，切到髋膝。依次点 1、&、2，看看换边时膝盖怎么弹回来。';
+  }
+  if(key==='selectLesson'&&practicePath)text='点「基本功库」，已选好「'+paths[practicePath][0]+'」路线。选一课试试，想看全部动作就切回「全部」。';
+  if(key==='solo'&&isDance()){title='试试最后一个八拍';text='点第四段，跟着音乐把结尾跳稳。成品舞保留示范，基本功的第四段才会撤掉示范。'}
+  $('tipCount').textContent=roles[role][0]+'　'+two(step+1)+' / '+two(order.length);
+  $('tipTitle').textContent=title;$('tipText').textContent=text;
+  $('tourBack').disabled=!step;$('tourNext').innerHTML=(step===order.length-1?'完成引导':'下一步')+icon('ChevronRight');
+  $('tipTitle').focus({preventScroll:true});locate();
+ }
+ function leave(){
+  if(screen.open)dismiss();
+  if(tour.hidden)return;
+  pause();tour.hidden=true;highlight?.classList.remove('guided');highlight=null;
+ }
+ function finish(){
+  pause();player.pause();leave();route('train');jump(0);
+  dialog('从第一个八拍开始','<p>学会一个动作，可能要反复练很多次。今天，先跟着喜欢的音乐跳完一个八拍。</p><p><strong>'+courses[course][0]+' · '+bpm+' BPM</strong><br>'+courses[course][5][0]+'</p><button id="beginPractice" class="primary">开始我的第一次训练 '+icon('Play')+'</button><button id="chooseAgain" class="borderbtn">去基本功库选课</button>');
+  bind('beginPractice',()=>{closeModal();window.scrollTo(0,0);toggle()});bind('chooseAgain',coursePicker);
+ }
+ function finishEight(beat){
+  if(tour.hidden||beat<pickup+8)return false;
+  pause();jump(idxAt(pickup));
+  if(order[step]==='go'||soloReady){$('tipText').textContent='这次跟上了吗？点播放再试一遍，或者继续下一步。';locate()}
+  return true;
+ }
+ bind('tourNext',()=>{if(step===order.length-1)finish();else{step++;present()}});
+ bind('tourBack',()=>{if(step>0){step--;present()}});bind('leaveTour',leave);
+ $('steps').addEventListener('click',e=>{
+  if(tour.hidden||order[step]!=='solo'||!e.target.closest('[data-step="3"]'))return;
+  soloReady=true;$('tipText').textContent='点播放，听完四拍预备，自己跳一个八拍。';locate();
+ });
+ $('tabs').addEventListener('click',e=>{
+  if(tour.hidden||!e.target.closest('button'))return;
+  if(order[step]==='review'&&tab==='review')locate();else leave();
+ });
+ $('modal').addEventListener('close',locate);
+ window.addEventListener('resize',()=>{if(screen.open&&!moving)preview();locate()});
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').open&&!tour.hidden)leave()});
+ return {enter(){if(!seen)show(0)},show,leave,finishEight,refresh(){if(screen.open&&!moving)preview()}};
+})();
+
 
 function mixer(){let cols=Array.from({length:16},(_,i)=>i);$('beatTitle').textContent=songs[idx][0];$('mix').innerHTML='<div class="mixer"><div></div>'+cols.map(i=>'<span class="cell" data-col="'+i+'">'+(i%2?'&':i/2+1)+'</span>').join('')+'</div>'+tracks.map((n,j)=>'<div style="--track:'+colors[j]+'" class="mixer '+((solo===-1?silenced[j]:solo!==j)?'muted':'')+'"><div><button class="mixName" data-tog="'+j+'" aria-label="切换'+n+'">'+icon('Volume2')+n+'</button><button data-solo="'+j+'" class="solo '+(j===solo?'on':'')+'" aria-label="独听'+n+'" title="独听">S</button></div>'+cols.map(i=>'<button class="cell '+(pattern[j][i]==='1'?'lit':'')+'" data-r="'+j+'" data-col="'+i+'" aria-pressed="'+(pattern[j][i]==='1')+'" aria-label="'+n+' 第'+(i/2+1)+'拍"></button>').join('')+'</div>').join('');prevMark='';draw()}
 $('mix').onclick=e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if('solo' in d){solo=solo===+d.solo?-1:+d.solo}else if('tog' in d){solo=-1;silenced[d.tog]=!silenced[d.tog]}else{let s=pattern[d.r].split('');s[d.col]=s[d.col]==='1'?'0':'1';pattern[d.r]=s.join('')}mixer()};
@@ -962,14 +1265,14 @@ bindAvatar();
 function classMode(v){inClass=v;document.body.classList.toggle('big',v);$('focus').innerHTML=icon(v?'Minimize':'Maximize');$('focus').setAttribute('aria-label',v?'退出全屏':'全屏跟练');$('focus').title=$('focus').getAttribute('aria-label');if(v&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{})}else if(!v&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});draw()}
 bind('focus',()=>classMode(!inClass));document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&inClass)classMode(false)});
 bind('teach',()=>{dialog('课堂设置',(isDance()?'<p>成品舞每段固定一个八拍。想多练几次，可以打开单段循环。</p>':'<p>每段练几个八拍？改变组数后从当前段开头重新开始。</p><div class="options">'+[2,4,8,16].map(n=>'<button class="borderbtn '+(n===rounds?'on':'')+'" data-round="'+n+'">'+n+' 组</button>').join('')+'</div>')+'<button id="coach" class="choice"><b>中文换段提示</b><span>'+(coachOn?'开':'关')+'</span></button><button id="soloStep" class="choice"><b>单段循环</b><span>'+(loop?'开':'关')+'</span></button><button id="classCount" class="choice"><b>屏幕数拍</b><span>'+(guide?'开':'关')+'</span></button><p>大屏只保留示范、当前口令与播放控制。撤掉示范时，数拍也会一起消失。</p><button id="fullClass" class="primary">进入大屏跟练</button>');all('[data-round]').forEach(b=>b.onclick=()=>{let p=tab==='train'?locationNow():trainingPos;let s=loop?anchor:idxAt(p<0?pickup:p);rounds=+b.dataset.round;anchor=s;trainingPos=s*nbeats();updateSteps();if(tab==='train')jump(s);all('[data-round]').forEach(v=>v.classList.toggle('on',v===b))});bind('coach',()=>{coachOn=!coachOn;$('coach').lastElementChild.textContent=coachOn?'开':'关'});bind('soloStep',()=>{if(tab!=='train')route('train');$('repeat').click();$('soloStep').lastElementChild.textContent=loop?'开':'关'});bind('classCount',()=>{$('guide').click();$('classCount').lastElementChild.textContent=guide?'开':'关'});bind('fullClass',()=>{closeModal();route('train');classMode(true)})});
-bind('help',()=>{dialog('先练一个八拍','<p><strong>01　点「基本功库」。</strong> 按部位、步型或中英文名查找，点星标收藏。单练一个元素，最后一段会撤掉示范。选原创成品舞，四段会连成 32 拍，示范一直保留。</p><p><strong>02　看不清就点「难点拆解」。</strong> 点数字或 &amp; 定格。切换局部视角，听讲解，再循环最难的两拍。正面按镜像跟跳，左右以你为准。</p><p><strong>03　换音乐。</strong> 点底部曲名，可试听录音、导入自己的音乐或改用鼓组。点 BPM 调速。音乐实验室只编辑合成鼓组。</p><p>虚拟示范用于观察节奏与动作顺序，细节请和老师核对。真人参考需要联网。视频只在本机播放，训练记录来自你的自评。</p><button id="gotIt" class="primary">知道了</button>');bind('gotIt',closeModal)});
+bind('help',()=>{onboarding.leave();pause();player.pause();dialog('使用指南','<div class="options"><button id="restartGuide" class="primary">使用引导</button><button id="aboutUs" class="borderbtn">关于我们</button></div><p><strong>01　点「基本功库」。</strong> 按部位、步型或中英文名查找，点星标收藏。单练一个元素，最后一段会撤掉示范。选原创成品舞，四段会连成 32 拍，示范一直保留。</p><p><strong>02　看不清就点「难点拆解」。</strong> 点数字或 &amp; 定格。切换局部视角，听讲解，再循环最难的两拍。正面按镜像跟跳，左右以你为准。</p><p><strong>03　换音乐。</strong> 点底部曲名，可试听录音、导入自己的音乐或改用鼓组。点 BPM 调速。音乐实验室只编辑合成鼓组。</p><p>虚拟示范用于观察节奏与动作顺序，细节请和老师核对。真人参考需要联网。视频只在本机播放，训练记录来自你的自评。</p><button id="gotIt" class="primary">知道了</button>');bind('gotIt',closeModal);bind('restartGuide',()=>onboarding.show(1));bind('aboutUs',()=>onboarding.show(0))});
 function persist(){try{localStorage.setItem('groove.review.v1',JSON.stringify(log))}catch{toast('浏览器未允许保存，仅本次有效')}}
 function historyList(){$('clear').hidden=!log.length;$('loglist').innerHTML=log.length?log.map((l,j)=>'<div class="log space"><div><h3>'+courses[l.course][0]+' · '+l.bpm+' BPM</h3><p>'+new Date(l.at).toLocaleString('zh-CN',{hour12:false})+'　'+(l.idx===localSlot?'本机音乐':songs[l.idx]?.[0]||'伴奏')+'　'+((isDance(l.course)?['换段跟不上','结尾没停住','这轮跟得上']:['动作接不上','撤掉示范会乱','这轮跟得上'])[l.result]||'未自评')+'</p></div><button class="borderbtn" data-again="'+j+'">'+(l.result===0?'从第二段练':l.result===1?'重练最后一段':'再练一次')+'</button></div>').join(''):'<div class="blank">'+icon('ChartNoAxesCombined')+'<h2>还没有训练记录</h2><p>跟练到最后一段，再记下你最想改善的地方。记录只保存在当前浏览器。</p><button id="firstRun" class="primary">去律动训练</button></div>';if(!log.length)bind('firstRun',()=>route('train'));all('[data-again]').forEach(b=>b.onclick=()=>{let e=log[b.dataset.again];route('train');pickCourse(e.course,e.rounds);changeTrack(e.idx<localSlot?e.idx:3);if(e.idx===localSlot)toast('上次使用的是本机音乐，请重新导入。');setBpm(isDance()&&e.result===0?e.bpm-8:e.bpm);if(e.result===0||e.result===1)jump(e.result===0?1:3)})}
 bind('clear',()=>{dialog('清空本机训练记录？','<p>清空后无法恢复。不会改动你的视频文件。</p><button class="primary" id="yesClear">确认清空</button>');bind('yesClear',()=>{log=[];persist();historyList();closeModal()})});
 const player=$('video');function resetAB(){from=to=null;$('from').textContent='设起点';$('to').textContent='设终点'}function unload(){player.pause();player.removeAttribute('src');player.load();if(activeURL)URL.revokeObjectURL(activeURL);activeURL=null;resetAB()}
 function loadMovie(){unload();let f=$('file').files[+$('files').value];if(!f)return;activeURL=URL.createObjectURL(f);player.src=activeURL;player.playbackRate=+$('rate').value;$('replay').hidden=false;$('emptyVid').hidden=true}
 for(let id of ['pick','openVid'])bind(id,()=>$('file').click());$('file').onchange=e=>{if(!e.target.files.length)return;$('files').replaceChildren(...Array.from(e.target.files,(f,i)=>new Option(f.name,i)));loadMovie()};$('files').onchange=loadMovie;player.onerror=()=>{if(activeURL)toast('无法解码，请换用浏览器支持的视频格式')};$('rate').onchange=e=>player.playbackRate=+e.target.value;bind('mirror',()=>{let v=$('mirror').classList.toggle('on');player.style.transform=v?'scaleX(-1)':''});bind('from',()=>{resetAB();from=player.currentTime;$('from').textContent='起 '+from.toFixed(2)+'s'});bind('to',()=>{if(from===null||player.currentTime<=from+.15){toast('请先设起点，再拖动到更晚的位置');return}to=player.currentTime;$('to').textContent='止 '+to.toFixed(2)+'s';player.currentTime=from;player.play().catch(()=>{})});player.ontimeupdate=()=>{if(to!==null&&player.currentTime>=to)player.currentTime=from};player.onended=()=>{if(to!==null){player.currentTime=from;player.play().catch(()=>{})}};bind('unloop',resetAB);bind('closeVid',()=>{unload();$('file').value='';$('files').replaceChildren();$('emptyVid').hidden=false;$('replay').hidden=true});
-window.addEventListener('keydown',e=>{if($('modal').open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,video')||!['train','music'].includes(tab))return;if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();stepBy(e.code==='ArrowLeft'?-1:1)}else if(e.code==='KeyF'&&tab==='train'){classMode(!inClass)}else if(e.key==='Escape'&&inClass){classMode(false)}});
+window.addEventListener('keydown',e=>{if($('modal').open||$('welcome').open||e.target.closest('#tour')||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,video')||!['train','music'].includes(tab))return;if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();stepBy(e.code==='ArrowLeft'?-1:1)}else if(e.code==='KeyF'&&tab==='train'){classMode(!inClass)}else if(e.key==='Escape'&&inClass){classMode(false)}});
 $('modal').addEventListener('close',()=>{
  if($('modal').open)return;
  stopPreview();cleanLocal();stopStudy();$('modal').classList.remove('library','studyMode','coursePicker');$('content').replaceChildren();
@@ -983,14 +1286,15 @@ function followLessonLink(){
  const [slug,part,count]=location.hash.slice(1).split('/');
  const i=courses.findIndex(c=>c[0].toLowerCase().replaceAll(' ','-')===slug);
  if(i<0)return;
- if($('modal').open){$('modal').close();$('modal').addEventListener('close',followLessonLink,{once:true});return}
+ onboarding.leave();
+ if($('modal').open){$('modal').close();$('modal').addEventListener('close',followLessonLink,{once:true});return true}
  route('train');pickCourse(i);if(idx!==localSlot)changeTrack(lessonTrack[i]);
- if(!/^[1-4]$/.test(part))return;
+ if(!/^[1-4]$/.test(part))return true;
  jump(+part-1);
- if(!/^[1-8](?:[.]5)?$/.test(count)||(!isDance()&&part==='4'))return;
- openStudy();const frame=2*(Number(count)-1);document.querySelector('[data-frame="'+frame+'"]').click();
+ if(!/^[1-8](?:[.]5)?$/.test(count)||(!isDance()&&part==='4'))return true;
+ openStudy();const frame=2*(Number(count)-1);document.querySelector('[data-frame="'+frame+'"]').click();return true;
 }
-window.addEventListener('hashchange',followLessonLink);followLessonLink();
+window.addEventListener('hashchange',followLessonLink);if(!followLessonLink())onboarding.enter();
 
 // Keep drafts on this page only. No submission or upload without a user action.
 let feedbackDraft='';
@@ -1050,6 +1354,8 @@ THE SOFTWARE.
 
 
 Google Inc.
+Barlow Condensed / Groove Display (ASCII subset for the web edition)
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
