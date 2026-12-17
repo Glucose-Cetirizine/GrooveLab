@@ -1,6 +1,6 @@
 // The study player is local to the dialog. Its clock never advances the lesson.
 let study=null,detailRenderer=null,studyRaf=0,narrator=null,studyTicks=true;
-const studyCanvas=document.createElement('canvas');studyCanvas.setAttribute('aria-label','动作局部慢放');
+let studyCanvas=document.createElement('canvas');studyCanvas.setAttribute('aria-label','动作局部慢放');
 const crops={full:'全身',hips:'髋膝',feet:'脚步',upper:'上身'};
 function stopTalk(){if(narrator){narrator.pause();narrator=null}if($('talk'))$('talk').innerHTML=icon('Volume2')+'听讲解'}
 function pauseStudy(){stopTalk();cancelAnimationFrame(studyRaf);if(study){study.play=false;playIcon()}}
@@ -26,7 +26,7 @@ function openStudy(){
   '<div class="notes"><div class="space"><span class="eyebrow">这一段看哪里</span><button id="talk"></button></div><h3 id="lessonFocus"></h3><div class="activeNote"><b id="instant"></b><p id="beatNote"></p></div>'+
   '<h4>容易出错</h4><p id="common"></p><h4>试着这样练</h4><p id="drill"></p><p id="joinNote"></p><p id="mirrorNote">正面按镜像跟跳，左右以你为准。点数字或 &amp;，停在任意半拍。</p><button class="primary" id="trainHere">回到本段跟练</button></div></div>');
  $('lens').append(studyCanvas);
- if(!detailRenderer&&dancer){try{detailRenderer=buildDancer(studyCanvas)}catch{}}
+ if(!detailRenderer&&dancer){try{detailRenderer=createDancer(studyCanvas)}catch{}}
  if(!detailRenderer)$('lens').textContent='3D 不可用，请根据下方拍数阅读分解。';
  all('[data-part]').forEach(b=>b.onclick=()=>showPhrase(+b.dataset.part));
  for(const [attr,prop] of [['zoom','crop'],['side','side'],['rate','rate']]){

@@ -1,6 +1,8 @@
 // Keep long decoded tracks out of the DOM and bound memory on phones.
 const decoded=new Map();let recordSource=null,audition=null,previewKey=0;
 const localSlot=songs.length;
+// While fetching a full recording, use the local kit on the very same beat clock.
+let drumBridge=false,recordJoin=0;
 function decode(key,encoded){
  if(decoded.has(key))return decoded.get(key);
  if(typeof key==='number'){
@@ -14,7 +16,7 @@ function decode(key,encoded){
 }
 async function readAudio(source){
  if(source.startsWith('data:'))return Uint8Array.from(atob(source.slice(source.indexOf(',')+1)),c=>c.charCodeAt(0)).buffer;
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),source.startsWith('./audio/voice/')?12000:45000);
  try{
   const response=await fetch(source,{signal:controller.signal});
   if(!response.ok)throw Error('Audio HTTP '+response.status);
@@ -28,6 +30,11 @@ function startRecord(n,target){
   const first=rec[10]||0,step=60/rec[2];src.loop=true;src.loopStart=first;src.loopEnd=Math.min(buffer.duration,first+rec[5]*step);
   let zero=base<0?t0-base*beatLen():t0;let when=Math.max(zero,clock()+.004);
   let pos=(base<0?pickup:base)+(when-zero)/beatLen();
+  if(drumBridge){
+   // Leave the scheduler's lookahead clear and bring the song in on count one.
+   recordJoin=Math.ceil((pos+.30)/8)*8;
+   when+=(recordJoin-pos)*beatLen();pos=recordJoin;
+  }
   const trim=ac.createGain();trim.gain.value=n===localSlot?.66:1.04;src.connect(trim).connect(target);
   src.start(when,first+mod(pos,rec[5])*step);recordSource=src;
  }).catch(()=>{if(target===bus){changeTrack(0);toast('录音暂时无法播放，已切换到可编辑鼓组')}});

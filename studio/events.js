@@ -21,7 +21,10 @@ $('vol').oninput=e=>gain(e.target.value/100);bind('mute',()=>gain(volume?0:lastL
 function camera(i){yaw=views[i][1];$('angle').textContent=views[i][0];draw()}
 bind('rotate',()=>options('选择观察角度',views.map(v=>[v[0]]),views.findIndex(v=>v[1]===yaw),camera));bind('resetCam',()=>camera(1));
 bind('amp',()=>options('动作幅度',amps.map((a,i)=>[a[0],['把动作做小，先保持连贯。','观察下沉和回弹的时间。','放大示范，方便看清变化。'][i]]),amp,i=>{amp=i;$('ampText').textContent=amps[amp][0];draw()}));
+function bindAvatar(){
 $('avatar').onpointerdown=e=>{camGrab=[e.clientX,yaw];$('avatar').setPointerCapture(e.pointerId)};$('avatar').onpointermove=e=>{if(!camGrab)return;yaw=camGrab[1]+(e.clientX-camGrab[0])*.013;$('angle').textContent='自由视角';if(!run)draw()};$('avatar').onlostpointercapture=()=>camGrab=null;
+}
+bindAvatar();
 function classMode(v){inClass=v;document.body.classList.toggle('big',v);$('focus').innerHTML=icon(v?'Minimize':'Maximize');$('focus').setAttribute('aria-label',v?'退出全屏':'全屏跟练');$('focus').title=$('focus').getAttribute('aria-label');if(v&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{})}else if(!v&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});draw()}
 bind('focus',()=>classMode(!inClass));document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&inClass)classMode(false)});
 bind('teach',()=>{dialog('课堂设置',(isDance()?'<p>成品舞每段固定一个八拍。想多练几次，可以打开单段循环。</p>':'<p>每段练几个八拍？改变组数后从当前段开头重新开始。</p><div class="options">'+[2,4,8,16].map(n=>'<button class="borderbtn '+(n===rounds?'on':'')+'" data-round="'+n+'">'+n+' 组</button>').join('')+'</div>')+'<button id="coach" class="choice"><b>中文换段提示</b><span>'+(coachOn?'开':'关')+'</span></button><button id="soloStep" class="choice"><b>单段循环</b><span>'+(loop?'开':'关')+'</span></button><button id="classCount" class="choice"><b>屏幕数拍</b><span>'+(guide?'开':'关')+'</span></button><p>大屏只保留示范、当前口令与播放控制。撤掉示范时，数拍也会一起消失。</p><button id="fullClass" class="primary">进入大屏跟练</button>');all('[data-round]').forEach(b=>b.onclick=()=>{let p=tab==='train'?locationNow():trainingPos;let s=loop?anchor:idxAt(p<0?pickup:p);rounds=+b.dataset.round;anchor=s;trainingPos=s*nbeats();updateSteps();if(tab==='train')jump(s);all('[data-round]').forEach(v=>v.classList.toggle('on',v===b))});bind('coach',()=>{coachOn=!coachOn;$('coach').lastElementChild.textContent=coachOn?'开':'关'});bind('soloStep',()=>{if(tab!=='train')route('train');$('repeat').click();$('soloStep').lastElementChild.textContent=loop?'开':'关'});bind('classCount',()=>{$('guide').click();$('classCount').lastElementChild.textContent=guide?'开':'关'});bind('fullClass',()=>{closeModal();route('train');classMode(true)})});
@@ -38,7 +41,7 @@ $('modal').addEventListener('close',()=>{
  stopPreview();cleanLocal();stopStudy();$('modal').classList.remove('library','studyMode','coursePicker');$('content').replaceChildren();
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();player.pause();stopPreview();$('sample')?.pause();pauseStudy()}});window.addEventListener('resize',()=>requestAnimationFrame(()=>{draw();paintStudy()}));
-$('beats').innerHTML=Array.from({length:8},(_,i)=>'<span>'+(i+1)+'</span>').join('');try{dancer=buildDancer($('avatar'))}catch(e){view='wave';console.info('使用轨迹模式：3D 不可用。')}
+$('beats').innerHTML=Array.from({length:8},(_,i)=>'<span>'+(i+1)+'</span>').join('');try{dancer=createDancer($('avatar'))}catch(e){view='wave';console.info('使用轨迹模式：3D 不可用。')}
 updateSteps();updateButtons();setView(view);if(!dancer)toast('此设备没有开启 3D 加速，已切换到轨迹模式');
 
 // A teacher can link to a lesson, section and count. Never autoplay from a link.

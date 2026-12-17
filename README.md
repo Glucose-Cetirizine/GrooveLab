@@ -10,6 +10,8 @@ Groove Lab 是一个能在线跟练、也能下载到电脑上离线用的 Hip H
 
 **邀请朋友试用**：转发 [训练馆网址](https://ouillon-works.github.io/GrooveLab/)，或者发一张[带二维码的邀请图](docs/trial-invite.png)（[单独下载二维码](docs/trial-qr.png)）。手机、电脑都能打开，不用注册。点播放后，网页版会按需加载音乐和讲解。
 
+**网慢也可以先练**：看到「轻量示范」就能跟跳、转动视角或停在半拍。3D 加载好后，舞者会接着当前动作继续。四拍预备结束时，如果歌曲还没到，先跟着本机鼓点练，歌曲会在下一组八拍的第一拍接进来。支持站点缓存的浏览器在首次缓存成功后，断网也能重新打开基础练习。第一次就连不上网址时，请换个网络，或用下面的离线版。
+
 练完一轮，点右上角的「提建议」，写下卡在哪一拍，选「复制建议」，回到聊天窗口粘贴发给邀请你的人。**网页不会自动发送。** [查看反馈界面](#试用反馈)
 
 > **离线打开**：进入 [GrooveLab.html](docs/prototype/GrooveLab.html)，点右上角的下载按钮 **Download raw file**，保存后用桌面版 Chrome 或 Edge 打开。也可以在仓库首页选择 **Code → Download ZIP**，解压后打开 `docs/prototype/GrooveLab.html`。GitHub 的文件预览页不会运行训练馆。
@@ -180,12 +182,12 @@ node studio/build.cjs --web
 
 第一行生成离线版 `docs/prototype/GrooveLab.html`，第二行生成网页版 `dist/`。构建只用 Node.js 内置模块。请编辑 `studio/` 下的源文件，不要直接修改生成的 HTML。
 
-**发布网页版**：先用本地 HTTP 服务预览 `dist/`。确认无误后，将其中的 `index.html`、`.nojekyll` 和整个 `audio/` 目录发布到 `gh-pages` 分支根目录。GitHub Pages 从该分支发布，单独更新 `main` 不会更新试用网站。
+**发布网页版**：先用本地 HTTP 服务预览 `dist/`。确认无误后，将其中的 `index.html`、`engine.js`、`sw.js`、`.nojekyll` 和整个 `audio/` 目录发布到 `gh-pages` 分支根目录。GitHub Pages 从该分支发布，单独更新 `main` 不会更新试用网站。
 
 | 想改什么 | 从哪里看起 |
 | --- | --- |
 | 基本功、短舞、中文口令 | [基础课程和短舞](studio/lessons.js) · [扩展基本功](studio/foundations.js) · [中文语音文本](studio/audio/voice-text.json) |
-| 动作与观察角度 | [动作时序](studio/scores.js) · [3D 骨架](studio/model.js) · [分拍和局部特写](studio/study.js) |
+| 动作与观察角度 | [动作时序](studio/scores.js) · [关节位置](studio/joints.js) · [轻量舞者](studio/quick.js) · [3D 舞者](studio/model.js) · [分拍和局部特写](studio/study.js) |
 | 选课、收藏、练习路线 | [课程目录](studio/directory.js) · [选课样式](studio/directory.css) |
 | 配乐、节拍器、本机歌曲 | [曲库](studio/library.js) · [声音调度](studio/sound.js) · [录音清单](studio/tracks.json) |
 | 页面、课堂、训练记录 | [页面结构](studio/page.html) · [界面更新](studio/ui.js) · [交互事件](studio/events.js) |
@@ -201,7 +203,7 @@ npm install --no-save --package-lock=false playwright-core
 node --test tests/site.cjs tests/studio.cjs
 ```
 
-共 12 项测试。[网页版测试](tests/site.cjs)检查子目录访问、按需加载音频、手机排版和反馈草稿。[训练馆测试](tests/studio.cjs)覆盖课程检索、路线顺序、收藏、手机布局、拍点定位、示范姿态与语音、短舞衔接、录音试听、调速和本地音频对齐等。测试能发现缺失的讲解、无效的姿态数值或错位的拍点，不能代替老师对舞步质感的判断。
+共 15 项测试。[网页版测试](tests/site.cjs)检查子目录访问、首屏大小、慢网下的示范和鼓点衔接、断网重开、按需加载音频、手机排版和反馈草稿。[训练馆测试](tests/studio.cjs)覆盖课程检索、路线顺序、收藏、手机布局、拍点定位、示范姿态与语音、短舞衔接、录音试听、调速和本地音频对齐等。测试能发现缺失的讲解、无效的姿态数值或错位的拍点，不能代替老师对舞步质感的判断。
 
 ### 音乐及其他素材
 

@@ -12,9 +12,9 @@
 
 ## 维护
 
-在项目根目录运行 `node studio/build.cjs` 生成离线版，构建只用 Node 内置模块。页面结构和外观在 page.html 及 CSS 文件中；lessons.js 保留早期课程，foundations.js 定义扩展基本功及半拍口令，scores.js 负责动作时序，directory.js 负责检索与跟练路线；study.js 负责逐半拍观察和特写；model.js 负责 3D 骨架和投影；library.js 和 sound.js 负责音频。不要手改生成的 HTML。
+在项目根目录运行 `node studio/build.cjs` 生成离线版，构建只用 Node 内置模块。页面结构和外观在 page.html 及 CSS 文件中；lessons.js 保留早期课程，foundations.js 定义扩展基本功及半拍口令，scores.js 负责动作时序，directory.js 负责检索与跟练路线；study.js 负责逐半拍观察和特写；joints.js 计算共用关节位置，model.js 负责 3D 示范和投影，quick.js 在网页首次打开时先画出轻量示范；library.js 和 sound.js 负责音频。不要手改生成的 HTML。
 
-用 `node studio/build.cjs --web` 生成网页版。用 HTTP 服务预览 `dist/`，发布时将其内容（含 `.nojekyll` 和 `audio/`）放入 `gh-pages` 分支根目录。反馈窗口由 `feedback.js` 和 `feedback.css` 控制，不会自动提交意见。
+用 `node studio/build.cjs --web` 生成网页版。用 HTTP 服务预览 `dist/`，发布时将其内容（含 `engine.js`、`sw.js`、`.nojekyll` 和 `audio/`）放入 `gh-pages` 分支根目录。`sw.js` 只处理本站首页、3D 引擎与内置音频，不缓存用户文件、外部链接或反馈。反馈窗口由 `feedback.js` 和 `feedback.css` 控制，不会自动提交意见。
 
 两种版本都构建好后，执行 `node --test tests/site.cjs tests/studio.cjs` 运行回归测试。测试需要本机可解析的 playwright-core 和 Edge，其他 Chromium 路径可通过 EDGE_PATH 指定。
 

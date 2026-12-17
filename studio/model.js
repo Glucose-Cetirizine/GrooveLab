@@ -2,6 +2,7 @@
 function buildDancer(canvas){
  const T=THREE, PI=Math.PI, V=(x,y,z)=>new T.Vector3(x,y,z), up=V(0,1,0);
  const renderer = new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'}); renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+ canvas.dataset.renderer='webgl';
  const scene=new T.Scene(), cam=new T.OrthographicCamera(-3,3,2,-2,.05,50);cam.position.set(0,2.9,9);cam.lookAt(0,1.83,0);
  function group(p,x=0,y=0,z=0){const m=new T.Group();m.position.set(x,y,z);p.add(m);return m}
  function mat(c,r=.72,m=.06){return new T.MeshStandardMaterial({color:c,roughness:r,metalness:m})}
@@ -54,44 +55,28 @@ function buildDancer(canvas){
  arms.push({s,upper,lower,hand})}
  function lightAt(c,n,x,y,z){let l=new T.DirectionalLight(c,n);l.position.set(x,y,z);scene.add(l)}
  scene.add(new T.HemisphereLight(0xf7fbff,0xb6acbb,1.54)); lightAt(0xfffde0,2.25,-4,6,3);lightAt(0xc3bbff,1.1,5,3,1);lightAt(0xd1ff79,3.15,2,5,-4);
- function link(o,a,b){let d=b.clone().sub(a);o.position.copy(a);o.scale.y=d.length();o.quaternion.setFromUnitVectors(V(0,-1,0),d.normalize());o.rotateX(PI)}
+ function link(o,a,b){let d=V(b.x-a.x,b.y-a.y,b.z-a.z);o.position.copy(a);o.scale.y=d.length();o.quaternion.setFromUnitVectors(V(0,-1,0),d.normalize());o.rotateX(PI)}
  let ww=0,hh=0,lastCrop='';
  return function(p){let w=canvas.clientWidth,h=canvas.clientHeight;if (!w||!h)return;
  const crop=p.crop||'main';
  if(ww!==w||hh!==h||lastCrop!==crop){renderer.setSize(w,h,false);ww=w;hh=h;lastCrop=crop;
-  const narrow=w<610&&!inClass;
-  const frame={main:[1.83,narrow?4.98:4.61,3.8],full:[1.83,4.42,3.65],feet:[.94,2.53,2.86],hips:[1.53,2.40,2.8],upper:[2.32,2.82,3.52]}[crop];
-  let span=Math.max(frame[1],frame[2]*h/w);cam.position.set(0,frame[0]+1.07,9);cam.lookAt(0,frame[0],0);
-  cam.left=-span*w/h/2;cam.right=-cam.left;cam.top=span*(crop==='main'&&narrow?.535:.5);cam.bottom=cam.top-span;cam.updateProjectionMatrix()}
- const {dip,shift,move,lift,side,yaw,flow,rock,delta,knee,heel,push,open,punch,reach,finish,asymmetric}=p;
- root.rotation.y=yaw;
- const y=1.99-.339*dip-.051*Math.abs(shift),x=.29*shift+.255*move+(p.travelX||0)+(p.hipX||0);
- const zBase=-.156*dip+.16*rock+(p.travelZ||0)+(p.hipZ||0),natural=p.still?0:1;
- torso.position.set(x+.35*(p.chestX||0),y,zBase+.35*(p.chestZ||0));
- torso.rotation.set(.055+.144*dip*natural+rock*.19+(p.lean||0)+(p.chestZ||0)*.81,.03+shift*.17+reach*.22+(p.turn||0),-.045*natural-.048*shift+.026*flow+(p.tilt||0)-(p.chestX||0)*.81);
- head.position.x=p.headX||0;
- head.rotation.set(-.035+flow*.063-rock*.074+(p.nod||0)-(p.chestZ||0)*.81,.1-.16*shift-(p.turn||0)*.6,.037*natural+.047*flow+(p.chestX||0)*.81);
- for(let {s,thigh,shin,foot} of legs){let step=s===side?lift:0,raise=s===side?knee:0,tap=s===side?heel:0;
-  let fx=s*(.47+delta)+.57*move+(s===side?s*.06*lift:0),fz=s*.065+.08*step+.37*raise+.51*tap;
-  const key=s>0?'right':'left',dy=p[key+'Y']||0;
-  fx+=p[key+'X']||0;fz+=p[key+'Z']||0;
-  foot.position.set(fx,.119*step+.58*raise+.048*tap+dy,fz);
-  foot.rotation.set(-step*.09+raise*.20-tap*.34+(p[key+'Pitch']||0),s*.22-.045*shift+(p[key+'Turn']||0),0);
-  let hip=V(x+s*.254,y+.066,zBase+.013*dip),a=V(fx,.26+foot.position.y,fz),k=hip.clone().lerp(a,.514);let z=Math.sqrt(Math.max(.018,.87*.87-hip.distanceToSquared(a)*.25));k.z+=z*.965;k.x+=s*(.065+.126*dip);k.y+=dip*.028+.215*raise+.38*dy;link(thigh,hip,k);link(shin,k,a)}
- for(let {s,upper,lower,hand} of arms){let turn=(1+s*shift)*.5;let ext=asymmetric&&s<0?0:open, thrust=Math.max(0,s*punch),back=Math.max(0,-s*punch);
-  let sh=V(s*.483,.70,0),e=V(s*(.685+.123*dip+.27*ext),.20+.08*dip+s*.087*flow+.31*push+.32*thrust+.48*ext,-.022+.157*dip+s*.058+.36*push+.34*thrust-.22*back),
-  w=V(s*(.604-.145*dip+s*.038*flow+.72*ext-.13*push)+.37*reach,-.266+.197*dip+turn*.13+s*.083*flow+.72*push+.86*thrust+1.30*ext,.228+.298*dip+.063*s-.18*s*shift+.58*push+.32*thrust-.56*back-.17*ext);
-  const rise=(p.liftBoth||0)+s*(p.shoulders||0),forward=p.shoulderZ||0;
-  sh.y+=rise;sh.z+=forward;e.y+=rise;e.z+=forward;w.y+=rise;w.z+=forward;
-  w.x+=(p.armX||0)-s*(p.hug||0);e.x+=.58*(p.armX||0);w.z+=p.armZ||0;e.z+=.55*(p.armZ||0);
-  w.y+=p.armY||0;e.y+=.48*(p.armY||0);
-  const brush=Math.max(0,s*(p.brush||0)),sweep=Math.max(0,s*(p.waveArm||0));
-  w.lerp(V(s*.46,1.48,.29),brush);e.lerp(V(s*.92,.96,.31),brush);
-  w.lerp(V(s*1.29,1.19,.29),sweep);e.lerp(V(s*.98,.74,.32),sweep);
-  link(upper,sh,e);link(lower,e,w);hand.position.copy(w);hand.rotation.x=-.31-dip*.4;hand.rotation.z=-s*.174}
+  const {center,span,top}=framing(w,h,crop);cam.position.set(0,center+1.07,9);cam.lookAt(0,center,0);
+  cam.left=-span*w/h/2;cam.right=-cam.left;cam.top=span*top;cam.bottom=cam.top-span;cam.updateProjectionMatrix()}
+ const rig=joints(p);
+ root.rotation.y=p.yaw;
+ torso.position.copy(rig.origin);torso.rotation.set(rig.torso.x,rig.torso.y,rig.torso.z);
+ head.position.x=p.headX||0;head.rotation.set(rig.head.x,rig.head.y,rig.head.z);
+ for(const [i,{thigh,shin,foot}] of legs.entries()){
+  const j=rig.legs[i];foot.position.copy(j.foot);foot.rotation.set(j.angle.x,j.angle.y,j.angle.z);
+  link(thigh,j.hip,j.knee);link(shin,j.knee,j.ankle);
+ }
+ for(const [i,{s,upper,lower,hand}] of arms.entries()){
+  const j=rig.arms[i];link(upper,j.shoulder,j.elbow);link(lower,j.elbow,j.wrist);
+  hand.position.copy(j.wrist);hand.rotation.x=-.31-p.dip*.4;hand.rotation.z=-s*.174;
+ }
  renderer.render(scene,cam);
  if(crop!=='main'){
-  const supporting=shift>.25?1:shift<-.25?-1:0;
+  const supporting=rig.supporting;
   function project(obj,dx,dy,dz){const pt=obj.localToWorld(V(dx,dy,dz)).project(cam);return [(1+pt.x)*.5*w,(1-pt.y)*.5*h]}
   return {supporting,head:project(head,0,.16,.4),shoulder:arms.map(a=>project(a.upper,0,0,.1)),feet:legs.map(l=>project(l.foot,0,.16,.31)),hips:project(torso,0,.1,.31),upper:project(torso,0,.61,.42),hand:arms.map(a=>project(a.hand,0,0,0))};
  }
