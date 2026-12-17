@@ -8,7 +8,7 @@ function stopStudy(){pauseStudy();study=null}
 function playIcon(){const b=$('studyGo');if(!b||!study)return;b.innerHTML=icon(study.play?'Pause':'Play');b.setAttribute('aria-label',study.play?'暂停示范':'播放示范')}
 function speakDetail(){
  if(narrator){stopTalk();return}
- const a=narrator=new Audio('data:audio/mpeg;base64,'+voiceFiles['ex-'+keyAt(study.s)]);
+ const a=narrator=new Audio(voiceFiles['ex-'+keyAt(study.s)]);
  $('talk').innerHTML=icon('VolumeX')+'停讲解';a.onended=()=>{if(narrator===a)stopTalk()};
  a.play().catch(()=>{if(narrator===a){stopTalk();$('talk').textContent='重新播放'}});
 }

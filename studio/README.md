@@ -1,6 +1,6 @@
 # GROOVE LAB · 律动训练馆
 
-直接用支持 WebGL 和 Web Audio 的浏览器打开 [GrooveLab.html](../docs/prototype/GrooveLab.html)。音乐、3D、口令、讲解和字体都在文件内。真人参考和原曲链接需要联网。训练与导入都无需登录。
+[在线试用](https://ouillon-works.github.io/GrooveLab/)会按需加载音乐和讲解。要离线练习，用支持 WebGL 和 Web Audio 的浏览器打开 [GrooveLab.html](../docs/prototype/GrooveLab.html)。音乐、3D、口令、讲解和字体都在文件内。真人参考和原曲链接需要联网。训练与导入都无需登录。
 
 ## 怎么练
 
@@ -14,7 +14,9 @@
 
 在项目根目录运行 `node studio/build.cjs` 生成离线版，构建只用 Node 内置模块。页面结构和外观在 page.html 及 CSS 文件中；lessons.js 保留早期课程，foundations.js 定义扩展基本功及半拍口令，scores.js 负责动作时序，directory.js 负责检索与跟练路线；study.js 负责逐半拍观察和特写；model.js 负责 3D 骨架和投影；library.js 和 sound.js 负责音频。不要手改生成的 HTML。
 
-执行 `node --test tests/studio.cjs` 运行回归测试。测试需要本机可解析的 playwright-core 和 Edge，其他 Chromium 路径可通过 EDGE_PATH 指定。
+用 `node studio/build.cjs --web` 生成网页版。用 HTTP 服务预览 `dist/`，发布时将其内容（含 `.nojekyll` 和 `audio/`）放入 `gh-pages` 分支根目录。反馈窗口由 `feedback.js` 和 `feedback.css` 控制，不会自动提交意见。
+
+两种版本都构建好后，执行 `node --test tests/site.cjs tests/studio.cjs` 运行回归测试。测试需要本机可解析的 playwright-core 和 Edge，其他 Chromium 路径可通过 EDGE_PATH 指定。
 
 ## 素材
 

@@ -2,15 +2,19 @@
 
 **能听见鼓点，为什么一迈步，身体就不弹了？**
 
-Groove Lab 是一个可以离线打开的 Hip Hop 基本功练习室。选一个动作，跟着音乐做；看不清，就停在某个半拍；最后让舞者和数字消失，试试自己能不能接着跳。
+Groove Lab 是一个能在线跟练、也能下载到电脑上离线用的 Hip Hop 基本功练习室。选一个动作，跟着音乐做；看不清，就停在某个半拍；最后让舞者和数字消失，试试自己能不能接着跳。
 
-[下载入口](docs/prototype/GrooveLab.html) · [第一次怎么练](#第一次怎么练) · [52 项基本功](#基本功库) · [逐课备课手册](docs/foundations.md) · [功能截图](#功能截图) · [本地构建](#本地构建)
+**[直接在线试用](https://ouillon-works.github.io/GrooveLab/)** · [下载离线版](docs/prototype/GrooveLab.html) · [第一次怎么练](#第一次怎么练) · [52 项基本功](#基本功库) · [逐课备课手册](docs/foundations.md) · [功能截图](#功能截图) · [本地构建](#本地构建)
 
 ![Groove Lab 首页：左侧是可旋转的 3D 舞者，右侧为四段跟练，底部是音乐与八拍控制](docs/prototype/preview.png)
 
-> **打开方法**：进入 [GrooveLab.html](docs/prototype/GrooveLab.html)，点右上角的下载按钮 **Download raw file**，保存后用桌面版 Chrome 或 Edge 打开。也可以在仓库首页选择 **Code → Download ZIP**，解压后打开 `docs/prototype/GrooveLab.html`。GitHub 的文件预览页不会运行训练馆。
+**邀请朋友试用**：转发 [训练馆网址](https://ouillon-works.github.io/GrooveLab/)，或者发一张[带二维码的邀请图](docs/trial-invite.png)（[单独下载二维码](docs/trial-qr.png)）。手机、电脑都能打开，不用注册。点播放后，网页版会按需加载音乐和讲解。
+
+练完一轮，点右上角的「提建议」，写下卡在哪一拍，选「复制建议」，回到聊天窗口粘贴发给邀请你的人。**网页不会自动发送。** [查看反馈界面](#试用反馈)
+
+> **离线打开**：进入 [GrooveLab.html](docs/prototype/GrooveLab.html)，点右上角的下载按钮 **Download raw file**，保存后用桌面版 Chrome 或 Edge 打开。也可以在仓库首页选择 **Code → Download ZIP**，解压后打开 `docs/prototype/GrooveLab.html`。GitHub 的文件预览页不会运行训练馆。
 >
-> 一个 HTML 文件包含舞者、音乐、中文语音和字体。不用注册、安装软件或上传练习视频。只有点开真人参考、原曲或许可链接时才需要联网。
+> 离线版把舞者、音乐、中文语音和字体都装进了一个 HTML 文件。跟练不用联网，打开真人参考、原曲、许可链接或 GitHub 反馈页时需要联网。
 
 ## 从练舞时的一个问题说起
 
@@ -98,7 +102,7 @@ Groove Lab 是一个可以离线打开的 Hip Hop 基本功练习室。选一个
 
 ### 老师分享的是一拍，不是一段模糊的时间
 
-在已打开的 HTML 地址末尾加上下面任一片段，回车后会进入相应位置，**不会自动播放**。学生本地文件路径不同时，只需分享 `#` 开头的部分；如果班级自行部署了静态页面，也可以分享完整页面地址。
+老师可以直接把 [Running Man 第二段第 1 拍的后半拍](https://ouillon-works.github.io/GrooveLab/#running-man/2/1.5) 发给学生。换成下面任一地址片段，就能定位到其他难点，**不会自动播放**。用离线版时，把 `#` 开头的部分加在本地 HTML 地址末尾即可。
 
 | 地址片段 | 直接观察 |
 | --- | --- |
@@ -171,9 +175,12 @@ Groove Lab 是一个可以离线打开的 Hip Hop 基本功练习室。选一个
 
 ```sh
 node studio/build.cjs
+node studio/build.cjs --web
 ```
 
-构建只用 Node.js 内置模块，输出 `docs/prototype/GrooveLab.html`。请编辑 `studio/` 下的源文件，不要直接修改生成的 HTML。
+第一行生成离线版 `docs/prototype/GrooveLab.html`，第二行生成网页版 `dist/`。构建只用 Node.js 内置模块。请编辑 `studio/` 下的源文件，不要直接修改生成的 HTML。
+
+**发布网页版**：先用本地 HTTP 服务预览 `dist/`。确认无误后，将其中的 `index.html`、`.nojekyll` 和整个 `audio/` 目录发布到 `gh-pages` 分支根目录。GitHub Pages 从该分支发布，单独更新 `main` 不会更新试用网站。
 
 | 想改什么 | 从哪里看起 |
 | --- | --- |
@@ -182,18 +189,19 @@ node studio/build.cjs
 | 选课、收藏、练习路线 | [课程目录](studio/directory.js) · [选课样式](studio/directory.css) |
 | 配乐、节拍器、本机歌曲 | [曲库](studio/library.js) · [声音调度](studio/sound.js) · [录音清单](studio/tracks.json) |
 | 页面、课堂、训练记录 | [页面结构](studio/page.html) · [界面更新](studio/ui.js) · [交互事件](studio/events.js) |
+| 试用反馈 | [复制、分享和公开议题草稿](studio/feedback.js) · [反馈样式](studio/feedback.css) |
 | 设计与维护 | [原始设计记录](docs/superpowers/specs/2026-12-15-groove-lab-design.md) · [维护说明](studio/README.md) · [构建脚本](studio/build.cjs) |
 
 ### 浏览器回归测试
 
-若本机还没有 `playwright-core`，先执行第一行。默认使用 Windows 上的 Edge，其他环境可把 `EDGE_PATH` 设为本机 Chromium 系浏览器的可执行文件路径。
+先按上面的步骤构建离线版和网页版。若本机还没有 `playwright-core`，请执行下面的第一行。默认使用 Windows 上的 Edge，其他环境可把 `EDGE_PATH` 设为本机 Chromium 系浏览器的可执行文件路径。
 
 ```sh
 npm install --no-save --package-lock=false playwright-core
-node --test tests/studio.cjs
+node --test tests/site.cjs tests/studio.cjs
 ```
 
-[11 项测试](tests/studio.cjs)覆盖课程检索、路线顺序、收藏、手机布局、拍点定位、示范姿态与语音、短舞衔接、录音试听、调速和本地音频对齐等。测试能发现缺失的讲解、无效的姿态数值或错位的拍点，不能代替老师对舞步质感的判断。
+共 12 项测试。[网页版测试](tests/site.cjs)检查子目录访问、按需加载音频、手机排版和反馈草稿。[训练馆测试](tests/studio.cjs)覆盖课程检索、路线顺序、收藏、手机布局、拍点定位、示范姿态与语音、短舞衔接、录音试听、调速和本地音频对齐等。测试能发现缺失的讲解、无效的姿态数值或错位的拍点，不能代替老师对舞步质感的判断。
 
 ### 音乐及其他素材
 
@@ -272,3 +280,9 @@ node --test tests/studio.cjs
 | 选课 | 看后半拍 | 回到跟练 |
 | --- | --- | --- |
 | ![手机竖屏下的课程列表](docs/screenshots/phone-library.jpg) | ![手机竖屏下的跑步滑步脚部特写](docs/screenshots/phone-study.jpg) | ![手机竖屏下的舞者和播放控制](docs/screenshots/phone-train.jpg) |
+
+### 试用反馈
+
+![提建议窗口：填写练习时遇到的问题，复制后发给邀请人](docs/screenshots/feedback.jpg)
+
+跟练时点「提建议」，复制的文字会带上课程名和 BPM。支持系统分享的浏览器还可以选「分享给朋友」。草稿只保留在当前页面，刷新前记得复制。想公开讨论，可以打开 GitHub 议题草稿，登录并提交后才会公开。请勿在公开议题中填写个人联系方式。

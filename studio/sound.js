@@ -34,5 +34,5 @@ function setBpm(v){let p=locationNow();bpm=clamp(Math.round(v),50,135);if(run)al
 
 let coachOn=true;
 function say(id,t){if(!coachOn||!bus||!ac||tab!=='train')return;
- const target=bus;decode(id,voiceFiles[id]).then(buf=>{if(target!==bus||!run)return;const n=ac.createBufferSource();n.buffer=buf;n.playbackRate.value=Math.max(1,buf.duration/(beatLen()*4-.06));n.connect(target);n.start(Math.max(ac.currentTime,t+.012))}).catch(()=>{});
+ const target=bus;decode(id,voiceFiles[id]).then(buf=>{if(target!==bus||!run||ac.currentTime>t+beatLen())return;const n=ac.createBufferSource();n.buffer=buf;n.playbackRate.value=Math.max(1,buf.duration/(beatLen()*4-.06));n.connect(target);n.start(Math.max(ac.currentTime,t+.012))}).catch(()=>{});
 }

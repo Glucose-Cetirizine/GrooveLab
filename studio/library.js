@@ -7,8 +7,19 @@ function decode(key,encoded){
   let keys=Array.from(decoded.keys()).filter(k=>typeof k==='number'&&k!==localSlot);
   if(keys.length>=2)decoded.delete(keys[0]);
  }
- const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
- const promise=ac.decodeAudioData(bytes.buffer);decoded.set(key,promise);promise.catch(()=>decoded.delete(key));return promise;
+ const promise=readAudio(encoded).then(bytes=>ac.decodeAudioData(bytes));
+ decoded.set(key,promise);
+ promise.catch(()=>{if(decoded.get(key)===promise)decoded.delete(key)});
+ return promise;
+}
+async function readAudio(source){
+ if(source.startsWith('data:'))return Uint8Array.from(atob(source.slice(source.indexOf(',')+1)),c=>c.charCodeAt(0)).buffer;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(source,{signal:controller.signal});
+  if(!response.ok)throw Error('Audio HTTP '+response.status);
+  return await response.arrayBuffer();
+ }finally{clearTimeout(timer)}
 }
 function startRecord(n,target){
  const rec=songs[n];decode(n,rec[9]).then(buffer=>{
@@ -19,7 +30,7 @@ function startRecord(n,target){
   let pos=(base<0?pickup:base)+(when-zero)/beatLen();
   const trim=ac.createGain();trim.gain.value=n===localSlot?.66:1.04;src.connect(trim).connect(target);
   src.start(when,first+mod(pos,rec[5])*step);recordSource=src;
- }).catch(()=>{if(target===bus){changeTrack(0);toast('录音无法解码，已切换到可编辑鼓组')}});
+ }).catch(()=>{if(target===bus){changeTrack(0);toast('录音暂时无法播放，已切换到可编辑鼓组')}});
 }
 function stopPreview(){previewKey++;if(audition){audition.stop();audition=null}all('[data-preview]').forEach(b=>{b.innerHTML=icon('Play');b.classList.remove('on')})}
 async function auditionSong(n,btn){

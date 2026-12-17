@@ -1,0 +1,9 @@
+#feedback{color:var(--lime);font-size:14px;padding:0 5px;white-space:nowrap}
+#suggestion{display:block;resize:vertical;width:100%;min-width:0;background:#16171b;border:1px solid #42444b;border-radius:11px;color:var(--txt);padding:12px;font:16px/1.55 var(--barlow)}
+#suggestion:focus{outline:1px solid var(--lime)}
+.feedbackActions{display:flex;gap:9px}.feedbackActions button{flex:1;padding:0 8px}.feedbackActions button:disabled{opacity:.52;cursor:default}
+#content #copyHint{font-size:13px;color:#c9cbd2}#issueFeedback{font-size:13px;line-height:1.6;justify-self:start;color:#b7b9bf;text-decoration:underline;text-underline-offset:3px}#issueFeedback:not([href]){pointer-events:none;opacity:.65;text-decoration:none}
+@media(min-width:761px) and (max-width:1210px){.topline nav{position:static;transform:none;gap:16px}.tools .borderbtn{padding:0 9px}.tools{gap:5px}}
+@media(max-width:970px){.tools #teach svg{display:none}#feedback{font-size:13px;padding:0 3px}}
+@media(max-width:390px){header .tools{gap:2px}.tools .borderbtn{padding:0 7px}.tools #help{width:31px}.brand{font-size:22px}.brand .mark{margin-right:8px}}
+@media(max-width:355px){.brand .mark{display:none}.tools .borderbtn{padding:0 5px}}
