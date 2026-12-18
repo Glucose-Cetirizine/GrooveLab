@@ -105,3 +105,22 @@ test('check key teaching moments: isolation, foot positions, rhythm and holds',t
    slide.chestX>idle.chestX&&slide.dip===idle.dip,off.push>.9&&off.dip<.15,sync.dip>.75,fast.dip<.2,at('Stop Go',2,2).finish===1&&at('Stop Go',3.5,2).finish===1];
  });assert.deepEqual(states,Array(7).fill(true));
 }));
+
+test('local review cues jump to visible changes, rescan and clear on removal',t=>check(t,async p=>{
+ await p.click('[data-tab=review]');
+ await p.setInputFiles('#file',path.join(__dirname,'changes.webm'));
+ const marks=p.locator('#motionCues button');
+ await marks.first().waitFor();
+ assert.equal(await marks.count(),2);
+ const first=parseFloat(await marks.first().innerText());
+ assert.ok(Math.abs(first-1)<.2);
+ await marks.first().click();
+ assert.ok(Math.abs(await p.locator('#video').evaluate(v=>v.currentTime)-first)<.02);
+ await p.click('#scanClip');
+ await p.waitForFunction(()=>document.querySelector('#motionStatus').textContent.startsWith('1.0 –'));
+ assert.equal(await marks.count(),1);
+ await p.click('#scanClip');
+ await p.click('#closeVid');
+ assert.equal(await marks.count(),0);
+ assert.equal(await p.locator('#motionStatus').textContent(),'');
+}));

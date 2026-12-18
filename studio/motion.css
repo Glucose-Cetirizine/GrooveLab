@@ -1,0 +1,7 @@
+.motionReview{margin-top:16px;padding:15px;border:1px solid #758a7855;border-radius:16px;text-align:left;line-height:1.55}
+.motionReview .space,#motionCues{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#motionCues{justify-content:flex-start;margin-bottom:10px}
+.motionReview small{display:block;opacity:.78;font-size:12px}
+.motionReview .borderbtn{padding:6px 10px;min-height:36px;font-size:13px}
+#motionCues .on{background:#caff58;color:#152318}
+#motionStatus{font-size:14px;margin:10px 0}

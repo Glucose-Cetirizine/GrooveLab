@@ -176,6 +176,14 @@ html:has(#welcome[open]){overflow:hidden}
  #introArt{max-width:23dvh}#entryBody{padding:12px 0;gap:14px}#welcomeTitle{margin:10px 0 12px}.entryActions{margin-top:15px}#welcomeNext{min-height:45px}
  #entryChoices button{min-height:46px;padding:8px 12px}#entryChoices small{margin-top:2px}
 }
+
+.motionReview{margin-top:16px;padding:15px;border:1px solid #758a7855;border-radius:16px;text-align:left;line-height:1.55}
+.motionReview .space,#motionCues{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#motionCues{justify-content:flex-start;margin-bottom:10px}
+.motionReview small{display:block;opacity:.78;font-size:12px}
+.motionReview .borderbtn{padding:6px 10px;min-height:36px;font-size:13px}
+#motionCues .on{background:#caff58;color:#152318}
+#motionStatus{font-size:14px;margin:10px 0}
 </style></head>
 <body><div id="app">
 <header><div class="frame topline"><div class="brand" aria-label="GROOVE LAB"><span class="mark"><b></b><b></b><b></b></span>GROOVE<span>LAB</span></div>
@@ -206,7 +214,7 @@ html:has(#welcome[open]){overflow:hidden}
  <div id="mix"></div><div class="practiceRow"><button class="borderbtn" id="gap"><i data-i="AudioWaveform"></i>消失的八拍</button><p id="mixhint">每两组八拍静音一组，试着在鼓声回来时对上第一拍。</p></div>
 </section>
 <section id="review" class="page panel" hidden><div class="space labtitle"><div><span class="eyebrow"><i class="dot"></i> REPLAY</span><h1>视频复盘</h1></div><button class="borderbtn" id="pick"><i data-i="FolderOpen"></i>选择视频</button></div>
- <input hidden id="file" type="file" accept="video/*" multiple><div id="emptyVid"><i data-i="Film"></i><h2>看看哪一拍开始掉了律动</h2><p>选择一段或多段练习视频，用慢放、镜像和片段循环对照动作。<br>视频只在本机播放，不会上传，也不会自动评分。</p><button class="primary" id="openVid">从本机选择</button></div><div id="replay" hidden><video id="video" playsinline controls></video><div class="videoOpts"><select id="files" aria-label="切换视频"></select><button id="mirror" class="borderbtn">镜像</button><select id="rate" aria-label="播放速度"><option value="1">正常速度</option><option value="0.75">0.75 倍</option><option value="0.5">0.5 倍</option><option value="0.25">0.25 倍</option></select><button class="borderbtn" id="from">设起点</button><button class="borderbtn" id="to">设终点</button><button id="unloop" class="borderbtn">清除区间</button><button id="closeVid" class="borderbtn">移除视频</button></div></div>
+ <input hidden id="file" type="file" accept="video/*" multiple><div id="emptyVid"><i data-i="Film"></i><h2>看看哪一拍开始掉了律动</h2><p>选择一段或多段练习视频，自动标出画面变化明显的时刻，再慢放、镜像或循环回看。<br>视频只在本机播放，不会上传，也不会自动评分。</p><button class="primary" id="openVid">从本机选择</button></div><div id="replay" hidden><video id="video" playsinline controls></video><div class="videoOpts"><select id="files" aria-label="切换视频"></select><button id="mirror" class="borderbtn">镜像</button><select id="rate" aria-label="播放速度"><option value="1">正常速度</option><option value="0.75">0.75 倍</option><option value="0.5">0.5 倍</option><option value="0.25">0.25 倍</option></select><button class="borderbtn" id="from">设起点</button><button class="borderbtn" id="to">设终点</button><button id="unloop" class="borderbtn">清除区间</button><button id="closeVid" class="borderbtn">移除视频</button></div></div>
 </section>
 <section hidden id="history" class="page panel"><div class="space labtitle"><div><span class="eyebrow"><i class="dot"></i> PRACTICE LOG</span><h1>训练记录</h1></div><button class="textbutton" id="clear">清空记录</button></div><div id="loglist"></div></section>
 <section class="deck" id="deck"><div class="beatrow"><div id="counter"><span id="round">01</span><span id="total"> / 04 组</span></div><div id="beats"></div><button id="guide" title="开关数拍提示"><i data-i="Eye"></i><span>数拍</span></button></div>
@@ -226,7 +234,7 @@ html:has(#welcome[open]){overflow:hidden}
     <div class="entryLabel" id="welcomeLabel"></div>
     <h2 tabindex="-1" id="welcomeTitle"></h2>
     <div id="introText">
-     <p>我们希望用 AI 帮助更多人拥有这种能力，过得更幸福。</p>
+     <p>学街舞时，我跟着老师能跳，回到家却不知道怎么练。后来老师告诉我，她备战艺考时，也被律动难住过。</p>
      <p>对我们来说，跳舞就是其中一种方式。希望有一天，喜欢的音乐响起，身边没有老师，面前没有镜子，你也能自在地跳起来。</p>
      <p>这就是我们做 Groove Lab 的原因。</p>
     </div>
@@ -1144,7 +1152,7 @@ const onboarding=(()=>{
   track:['#track','换首歌，保持同样的速度','点曲名，试听另一首歌。先不选「用曲目原速」，听听同一个动作落在哪儿。'],
   selectLesson:['#selectLesson','选一节基本功','点「基本功库」挑一节课。可以搜动作，也可以点星标收藏。'],
   solo:['[data-step="3"]','把目光从屏幕移开','点第四段「撤掉示范」，再点播放。没有舞者和数字，你还找得到下一轮的 1 吗？'],
-  review:['[data-tab="review"]','看看哪一拍乱了','点「视频复盘」，慢放自己拍的片段，看看换脚时膝盖有没有突然站直。视频留在本机，不自动评分。练完可在「训练记录」回看自评。'],
+  review:['[data-tab="review"]','看看哪一拍乱了','从本机选择视频，点分析出的时间，慢放看看换脚时膝盖有没有突然站直。每次最多分析 12 秒。画面变化不代表踩错拍，视频不上传。'],
   teach:['#teach','给全班多留几轮','点「课堂设置」，调整每段组数或打开单段循环。先练同一段，再用大屏带全班跳。']
  };
  let order=[],step=0,highlight=null,soloReady=false;
@@ -1265,11 +1273,11 @@ bindAvatar();
 function classMode(v){inClass=v;document.body.classList.toggle('big',v);$('focus').innerHTML=icon(v?'Minimize':'Maximize');$('focus').setAttribute('aria-label',v?'退出全屏':'全屏跟练');$('focus').title=$('focus').getAttribute('aria-label');if(v&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{})}else if(!v&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});draw()}
 bind('focus',()=>classMode(!inClass));document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&inClass)classMode(false)});
 bind('teach',()=>{dialog('课堂设置',(isDance()?'<p>成品舞每段固定一个八拍。想多练几次，可以打开单段循环。</p>':'<p>每段练几个八拍？改变组数后从当前段开头重新开始。</p><div class="options">'+[2,4,8,16].map(n=>'<button class="borderbtn '+(n===rounds?'on':'')+'" data-round="'+n+'">'+n+' 组</button>').join('')+'</div>')+'<button id="coach" class="choice"><b>中文换段提示</b><span>'+(coachOn?'开':'关')+'</span></button><button id="soloStep" class="choice"><b>单段循环</b><span>'+(loop?'开':'关')+'</span></button><button id="classCount" class="choice"><b>屏幕数拍</b><span>'+(guide?'开':'关')+'</span></button><p>大屏只保留示范、当前口令与播放控制。撤掉示范时，数拍也会一起消失。</p><button id="fullClass" class="primary">进入大屏跟练</button>');all('[data-round]').forEach(b=>b.onclick=()=>{let p=tab==='train'?locationNow():trainingPos;let s=loop?anchor:idxAt(p<0?pickup:p);rounds=+b.dataset.round;anchor=s;trainingPos=s*nbeats();updateSteps();if(tab==='train')jump(s);all('[data-round]').forEach(v=>v.classList.toggle('on',v===b))});bind('coach',()=>{coachOn=!coachOn;$('coach').lastElementChild.textContent=coachOn?'开':'关'});bind('soloStep',()=>{if(tab!=='train')route('train');$('repeat').click();$('soloStep').lastElementChild.textContent=loop?'开':'关'});bind('classCount',()=>{$('guide').click();$('classCount').lastElementChild.textContent=guide?'开':'关'});bind('fullClass',()=>{closeModal();route('train');classMode(true)})});
-bind('help',()=>{onboarding.leave();pause();player.pause();dialog('使用指南','<div class="options"><button id="restartGuide" class="primary">使用引导</button><button id="aboutUs" class="borderbtn">关于我们</button></div><p><strong>01　点「基本功库」。</strong> 按部位、步型或中英文名查找，点星标收藏。单练一个元素，最后一段会撤掉示范。选原创成品舞，四段会连成 32 拍，示范一直保留。</p><p><strong>02　看不清就点「难点拆解」。</strong> 点数字或 &amp; 定格。切换局部视角，听讲解，再循环最难的两拍。正面按镜像跟跳，左右以你为准。</p><p><strong>03　换音乐。</strong> 点底部曲名，可试听录音、导入自己的音乐或改用鼓组。点 BPM 调速。音乐实验室只编辑合成鼓组。</p><p>虚拟示范用于观察节奏与动作顺序，细节请和老师核对。真人参考需要联网。视频只在本机播放，训练记录来自你的自评。</p><button id="gotIt" class="primary">知道了</button>');bind('gotIt',closeModal);bind('restartGuide',()=>onboarding.show(1));bind('aboutUs',()=>onboarding.show(0))});
+bind('help',()=>{onboarding.leave();pause();player.pause();dialog('使用指南','<div class="options"><button id="restartGuide" class="primary">使用引导</button><button id="aboutUs" class="borderbtn">关于我们</button></div><p><strong>01　点「基本功库」。</strong> 按部位、步型或中英文名查找，点星标收藏。单练一个元素，最后一段会撤掉示范。选原创成品舞，四段会连成 32 拍，示范一直保留。</p><p><strong>02　看不清就点「难点拆解」。</strong> 点数字或 &amp; 定格。切换局部视角，听讲解，再循环最难的两拍。正面按镜像跟跳，左右以你为准。</p><p><strong>03　换音乐。</strong> 点底部曲名，可试听录音、导入自己的音乐或改用鼓组。点 BPM 调速。音乐实验室只编辑合成鼓组。</p><p>虚拟示范用于观察节奏与动作顺序，细节请和老师核对。真人参考需要联网。在「视频复盘」导入录像，点时间回看变化明显的地方，设起点和终点循环慢放。录像只在本机处理，不自动评分。</p><button id="gotIt" class="primary">知道了</button>');bind('gotIt',closeModal);bind('restartGuide',()=>onboarding.show(1));bind('aboutUs',()=>onboarding.show(0))});
 function persist(){try{localStorage.setItem('groove.review.v1',JSON.stringify(log))}catch{toast('浏览器未允许保存，仅本次有效')}}
 function historyList(){$('clear').hidden=!log.length;$('loglist').innerHTML=log.length?log.map((l,j)=>'<div class="log space"><div><h3>'+courses[l.course][0]+' · '+l.bpm+' BPM</h3><p>'+new Date(l.at).toLocaleString('zh-CN',{hour12:false})+'　'+(l.idx===localSlot?'本机音乐':songs[l.idx]?.[0]||'伴奏')+'　'+((isDance(l.course)?['换段跟不上','结尾没停住','这轮跟得上']:['动作接不上','撤掉示范会乱','这轮跟得上'])[l.result]||'未自评')+'</p></div><button class="borderbtn" data-again="'+j+'">'+(l.result===0?'从第二段练':l.result===1?'重练最后一段':'再练一次')+'</button></div>').join(''):'<div class="blank">'+icon('ChartNoAxesCombined')+'<h2>还没有训练记录</h2><p>跟练到最后一段，再记下你最想改善的地方。记录只保存在当前浏览器。</p><button id="firstRun" class="primary">去律动训练</button></div>';if(!log.length)bind('firstRun',()=>route('train'));all('[data-again]').forEach(b=>b.onclick=()=>{let e=log[b.dataset.again];route('train');pickCourse(e.course,e.rounds);changeTrack(e.idx<localSlot?e.idx:3);if(e.idx===localSlot)toast('上次使用的是本机音乐，请重新导入。');setBpm(isDance()&&e.result===0?e.bpm-8:e.bpm);if(e.result===0||e.result===1)jump(e.result===0?1:3)})}
 bind('clear',()=>{dialog('清空本机训练记录？','<p>清空后无法恢复。不会改动你的视频文件。</p><button class="primary" id="yesClear">确认清空</button>');bind('yesClear',()=>{log=[];persist();historyList();closeModal()})});
-const player=$('video');function resetAB(){from=to=null;$('from').textContent='设起点';$('to').textContent='设终点'}function unload(){player.pause();player.removeAttribute('src');player.load();if(activeURL)URL.revokeObjectURL(activeURL);activeURL=null;resetAB()}
+const player=$('video');function resetAB(){from=to=null;$('from').textContent='设起点';$('to').textContent='设终点'}function unload(){reviewMotion.clear();player.pause();player.removeAttribute('src');player.load();if(activeURL)URL.revokeObjectURL(activeURL);activeURL=null;resetAB()}
 function loadMovie(){unload();let f=$('file').files[+$('files').value];if(!f)return;activeURL=URL.createObjectURL(f);player.src=activeURL;player.playbackRate=+$('rate').value;$('replay').hidden=false;$('emptyVid').hidden=true}
 for(let id of ['pick','openVid'])bind(id,()=>$('file').click());$('file').onchange=e=>{if(!e.target.files.length)return;$('files').replaceChildren(...Array.from(e.target.files,(f,i)=>new Option(f.name,i)));loadMovie()};$('files').onchange=loadMovie;player.onerror=()=>{if(activeURL)toast('无法解码，请换用浏览器支持的视频格式')};$('rate').onchange=e=>player.playbackRate=+e.target.value;bind('mirror',()=>{let v=$('mirror').classList.toggle('on');player.style.transform=v?'scaleX(-1)':''});bind('from',()=>{resetAB();from=player.currentTime;$('from').textContent='起 '+from.toFixed(2)+'s'});bind('to',()=>{if(from===null||player.currentTime<=from+.15){toast('请先设起点，再拖动到更晚的位置');return}to=player.currentTime;$('to').textContent='止 '+to.toFixed(2)+'s';player.currentTime=from;player.play().catch(()=>{})});player.ontimeupdate=()=>{if(to!==null&&player.currentTime>=to)player.currentTime=from};player.onended=()=>{if(to!==null){player.currentTime=from;player.play().catch(()=>{})}};bind('unloop',resetAB);bind('closeVid',()=>{unload();$('file').value='';$('files').replaceChildren();$('emptyVid').hidden=false;$('replay').hidden=true});
 window.addEventListener('keydown',e=>{if($('modal').open||$('welcome').open||e.target.closest('#tour')||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,video')||!['train','music'].includes(tab))return;if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();stepBy(e.code==='ArrowLeft'?-1:1)}else if(e.code==='KeyF'&&tab==='train'){classMode(!inClass)}else if(e.key==='Escape'&&inClass){classMode(false)}});
@@ -1328,6 +1336,97 @@ bind('feedback',()=>{
   share.onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')hint.textContent='当前浏览器不能分享，请复制后发送。'}};
  }
 });
+
+// Locate notable changes in a short local clip without uploading or retaining frames.
+// These are review cues, not musical beats, pose labels or accuracy scores.
+const reviewMotion = (() => {
+  const panel = document.createElement('section');
+  panel.className = 'motionReview';
+  panel.innerHTML = `<div class="space"><b>画面变化分析</b><button class="borderbtn" id="scanClip">从当前处分析</button></div>
+    <p id="motionStatus" role="status"></p><div id="motionCues"></div>
+    <small>本机分析最多 12 秒。镜头晃动、光线变化也会影响结果，不能据此判断是否踩准鼓点。</small>`;
+  $('replay').append(panel);
+  const label = $('motionStatus'), cues = $('motionCues');
+  let task;
+  function clear() {
+    task?.abort(); task = null;
+    label.textContent = ''; cues.replaceChildren();
+  }
+  function seek(video, t, signal) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(fail, 5500);
+      function finish() {
+        clearTimeout(timer);
+        signal.removeEventListener('abort', fail);
+        video.onseeked = video.onerror = null;
+      }
+      function fail() { finish(); reject(Error('seek')); }
+      video.onseeked = () => { finish(); resolve(); };
+      video.onerror = fail;
+      signal.addEventListener('abort', fail, {once:true});
+      video.currentTime = t;
+    });
+  }
+  async function scan(start) {
+    clear();
+    const url = activeURL;
+    const length = Math.min(12, player.duration - start);
+    if (!url || !Number.isFinite(length) || length < .6) {
+      label.textContent = '请选一段至少还剩 0.6 秒的可播放视频。'; return;
+    }
+    task = new AbortController();
+    const {signal} = task;
+    const probe = document.createElement('video'), canvas = document.createElement('canvas');
+    probe.playsInline = true; probe.muted = true; probe.preload = 'auto';
+    canvas.width = 80; canvas.height = 60;
+    const ctx = canvas.getContext('2d', {willReadFrequently:true});
+    try {
+      label.textContent = '正在本机分析…';
+      probe.src = url;
+      const points = [];
+      let prev;
+      for(let n=0;n/8<length-.025;n++) {
+        const t=start+n/8+.01;
+        await seek(probe,t,signal);
+        if(signal.aborted)return;
+        ctx.drawImage(probe,0,0,80,60);
+        const pixels=ctx.getImageData(0,0,80,60).data;
+        if(prev) {
+          let delta=0;
+          for(let i=0;i<pixels.length;i+=4) {
+            const diff=Math.abs(pixels[i]-prev[i])+Math.abs(pixels[i+1]-prev[i+1])+Math.abs(pixels[i+2]-prev[i+2]);
+            delta+=Math.max(0,diff-30);
+          }
+          points.push({t,delta:delta/4800});
+        }
+        prev=pixels;
+        if(n%8===0)label.textContent=`正在本机分析 ${Math.floor(n/8)} / ${Math.ceil(length)} 秒`;
+      }
+      const picks=[];
+      for(const point of points.sort((a,b)=>b.delta-a.delta)) {
+        if(point.delta<1||picks.length>=5)break;
+        if(picks.every(q=>Math.abs(q.t-point.t)>=.65))picks.push(point);
+      }
+      label.textContent=`${start.toFixed(1)} – ${(start+length).toFixed(1)} 秒 · `+(picks.length?'点时间，回看变化明显的位置':'未找到明显变化，请换一个片段。');
+      for(const {t} of picks.sort((a,b)=>a.t-b.t)) {
+        const button=document.createElement('button');
+        button.textContent=t.toFixed(2)+' 秒'; button.className='borderbtn';
+        button.onclick=()=>{
+          if(signal.aborted||activeURL!==url)return;
+          player.pause();resetAB();player.currentTime=t;
+          for(const b of cues.children)b.classList.toggle('on',b===button);
+        };
+        cues.append(button);
+      }
+    } catch {
+      if(!signal.aborted)label.textContent='分析未完成。可以换一段视频，或直接慢放。';
+    } finally {probe.removeAttribute('src');probe.load();}
+  }
+  player.addEventListener('loadeddata',()=>{if(activeURL&&player.currentSrc===activeURL)scan(0)});
+  $('scanClip').onclick=()=>scan(player.currentTime);
+  window.addEventListener('pagehide',clear);
+  return {clear};
+})();
 
 </script><!--
 The MIT License

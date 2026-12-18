@@ -29,7 +29,7 @@
  <div id="mix"></div><div class="practiceRow"><button class="borderbtn" id="gap"><i data-i="AudioWaveform"></i>消失的八拍</button><p id="mixhint">每两组八拍静音一组，试着在鼓声回来时对上第一拍。</p></div>
 </section>
 <section id="review" class="page panel" hidden><div class="space labtitle"><div><span class="eyebrow"><i class="dot"></i> REPLAY</span><h1>视频复盘</h1></div><button class="borderbtn" id="pick"><i data-i="FolderOpen"></i>选择视频</button></div>
- <input hidden id="file" type="file" accept="video/*" multiple><div id="emptyVid"><i data-i="Film"></i><h2>看看哪一拍开始掉了律动</h2><p>选择一段或多段练习视频，用慢放、镜像和片段循环对照动作。<br>视频只在本机播放，不会上传，也不会自动评分。</p><button class="primary" id="openVid">从本机选择</button></div><div id="replay" hidden><video id="video" playsinline controls></video><div class="videoOpts"><select id="files" aria-label="切换视频"></select><button id="mirror" class="borderbtn">镜像</button><select id="rate" aria-label="播放速度"><option value="1">正常速度</option><option value="0.75">0.75 倍</option><option value="0.5">0.5 倍</option><option value="0.25">0.25 倍</option></select><button class="borderbtn" id="from">设起点</button><button class="borderbtn" id="to">设终点</button><button id="unloop" class="borderbtn">清除区间</button><button id="closeVid" class="borderbtn">移除视频</button></div></div>
+ <input hidden id="file" type="file" accept="video/*" multiple><div id="emptyVid"><i data-i="Film"></i><h2>看看哪一拍开始掉了律动</h2><p>选择一段或多段练习视频，自动标出画面变化明显的时刻，再慢放、镜像或循环回看。<br>视频只在本机播放，不会上传，也不会自动评分。</p><button class="primary" id="openVid">从本机选择</button></div><div id="replay" hidden><video id="video" playsinline controls></video><div class="videoOpts"><select id="files" aria-label="切换视频"></select><button id="mirror" class="borderbtn">镜像</button><select id="rate" aria-label="播放速度"><option value="1">正常速度</option><option value="0.75">0.75 倍</option><option value="0.5">0.5 倍</option><option value="0.25">0.25 倍</option></select><button class="borderbtn" id="from">设起点</button><button class="borderbtn" id="to">设终点</button><button id="unloop" class="borderbtn">清除区间</button><button id="closeVid" class="borderbtn">移除视频</button></div></div>
 </section>
 <section hidden id="history" class="page panel"><div class="space labtitle"><div><span class="eyebrow"><i class="dot"></i> PRACTICE LOG</span><h1>训练记录</h1></div><button class="textbutton" id="clear">清空记录</button></div><div id="loglist"></div></section>
 <section class="deck" id="deck"><div class="beatrow"><div id="counter"><span id="round">01</span><span id="total"> / 04 组</span></div><div id="beats"></div><button id="guide" title="开关数拍提示"><i data-i="Eye"></i><span>数拍</span></button></div>
@@ -49,7 +49,7 @@
     <div class="entryLabel" id="welcomeLabel"></div>
     <h2 tabindex="-1" id="welcomeTitle"></h2>
     <div id="introText">
-     <p>我们希望用 AI 帮助更多人拥有这种能力，过得更幸福。</p>
+     <p>学街舞时，我跟着老师能跳，回到家却不知道怎么练。后来老师告诉我，她备战艺考时，也被律动难住过。</p>
      <p>对我们来说，跳舞就是其中一种方式。希望有一天，喜欢的音乐响起，身边没有老师，面前没有镜子，你也能自在地跳起来。</p>
      <p>这就是我们做 Groove Lab 的原因。</p>
     </div>
