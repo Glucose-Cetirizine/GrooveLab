@@ -82,3 +82,27 @@ html:has(#welcome[open]){overflow:hidden}
  #introArt{max-width:23dvh}#entryBody{padding:12px 0;gap:14px}#welcomeTitle{margin:10px 0 12px}.entryActions{margin-top:15px}#welcomeNext{min-height:45px}
  #entryChoices button{min-height:46px;padding:8px 12px}#entryChoices small{margin-top:2px}
 }
+
+@media (prefers-reduced-motion:no-preference){
+ html[data-groove-slide]{--shift:100%}
+ html[data-groove-slide="back"]{--shift:-100%}
+ html[data-groove-slide]::view-transition-old(root){animation:grooveOut 420ms cubic-bezier(.4,0,.15,1) both;mix-blend-mode:normal}
+ html[data-groove-slide]::view-transition-new(root){animation:grooveIn 420ms cubic-bezier(.4,0,.15,1) both;mix-blend-mode:normal}
+ @keyframes grooveOut{to{transform:translateY(calc(-1 * var(--shift)))}}
+ @keyframes grooveIn{from{transform:translateY(var(--shift))}}
+}
+
+#coachSpot{position:fixed;pointer-events:none;z-index:84;border-radius:16px;box-shadow:0 0 0 2px var(--lime),0 0 0 200vmax rgb(0 0 0 / .72)}
+body:has(#tour[hidden],#modal[open]) #coachSpot,.big #coachSpot{display:none}
+#tour{border-color:var(--lime)}
+#leaveTour{color:#eee;text-decoration:underline;text-underline-offset:4px}
+#tourNext{min-width:112px}
+
+
+/* Keep repeated taps off the destination while a slide is still moving. */
+html[data-groove-slide] body,html[data-groove-slide] button {pointer-events:none}
+dialog.guideCurtain {
+ position:fixed;inset:0;margin:0;padding:0;border:0;border-radius:0;
+ width:100%;height:100%;max-width:none;max-height:none;background:#101113;
+}
+dialog.guideCurtain::backdrop {background:transparent;backdrop-filter:none}

@@ -104,6 +104,7 @@ test('after the first visit, the home page and beats reopen without a connection
 test('welcome: quiet first visit, skip, revisit, about, keyboard and teacher links',async t=>{
  const {p,url,requests,errors}=await fixture(t,{reducedMotion:'reduce'});
  await p.goto(url);
+ await p.waitForSelector('#startup',{state:'detached'});
  assert.ok(await p.isVisible('#welcome'));
  assert.match(await p.innerText('#welcome'),/好好生活/);
  assert.ok(await p.isVisible('#welcome #avatar'));
@@ -125,11 +126,14 @@ test('welcome: quiet first visit, skip, revisit, about, keyboard and teacher lin
 test('guided practice: multiple needs, one real eight, half-beat, chosen path, independent practice and finish',async t=>{
  const {p,url,errors}=await fixture(t,{hasTouch:true,isMobile:true,serviceWorkers:'block'});
  await p.route('**/engine.js',r=>r.abort());await p.goto(url);
+ await p.waitForSelector('#startup',{state:'detached'});
  assert.ok(await p.isVisible('#welcomeNext'));
- await p.tap('#welcomeNext');await p.tap('[data-need="steps"]');await p.tap('[data-need="solo"]');
- await p.tap('#welcomeNext');await p.tap('[data-role="beginner"]');await p.tap('#welcomeBack');
+ await p.tap('#welcomeNext');await welcomePage(p,'1');
+ await p.tap('[data-need="steps"]');await p.tap('[data-need="solo"]');
+ await p.tap('#welcomeNext');await welcomePage(p,'2');
+ await p.tap('[data-role="beginner"]');await p.tap('#welcomeBack');await welcomePage(p,'1');
  assert.equal(await p.locator('[data-need][aria-pressed=true]').count(),2);
- await p.tap('#welcomeNext');await p.tap('#welcomeNext');
+ await p.tap('#welcomeNext');await welcomePage(p,'2');await p.tap('#welcomeNext');await settled(p);
  assert.ok(await p.isVisible('#stage #avatar'));assert.ok(await p.isVisible('#tour'));
  assert.ok(await p.evaluate(()=>!run && practicePath==='steps'));
  const seen=[];
@@ -157,8 +161,8 @@ test('guided practice: multiple needs, one real eight, half-beat, chosen path, i
  assert.ok(!await p.evaluate(()=>run));await p.tap('#beginPractice');await p.waitForFunction(()=>run);
  assert.ok(await p.evaluate(()=>course===2 && prevStep===0 && log.length===0));
  await p.reload();assert.ok(!await p.isVisible('#welcome'));assert.ok(!await p.isVisible('#tour'));
- await p.tap('#help');await p.tap('#restartGuide');assert.equal(await p.locator('[data-need][aria-pressed=true]').count(),2);
- await p.tap('#welcomeNext');await p.tap('[data-role="teacher"]');await p.tap('#welcomeNext');
+ await p.tap('#help');await p.tap('#restartGuide');await settled(p);assert.equal(await p.locator('[data-need][aria-pressed=true]').count(),2);
+ await p.tap('#welcomeNext');await welcomePage(p,'2');await p.tap('[data-role="teacher"]');await p.tap('#welcomeNext');await settled(p);
  assert.equal(await p.getAttribute('#tour','data-tip'),'teach');await p.tap('#teach');await p.tap('#x');await p.tap('#leaveTour');
  assert.ok(!await p.isVisible('#tour'));assert.deepEqual(errors,[]);
 });
@@ -166,7 +170,7 @@ test('guided practice: multiple needs, one real eight, half-beat, chosen path, i
 test('welcome is optional when storage is unavailable',async t=>{
  const {p,url,errors}=await fixture(t);
  await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('unavailable')}}));
- await p.goto(url);assert.ok(await p.isVisible('#skipWelcome'));await p.click('#skipWelcome');
+ await p.goto(url);await p.waitForSelector('#skipWelcome');assert.ok(await p.isVisible('#skipWelcome'));await p.click('#skipWelcome');
  await p.click('#go');await p.waitForFunction(()=>run);assert.deepEqual(errors,[]);
 });
 
@@ -174,7 +178,7 @@ test('all six concerns: tempo, music, review, persistent priorities and cancella
  const {p,url,errors}=await fixture(t,{viewport:{width:320,height:568},serviceWorkers:'block'});
  await p.route('**/engine.js',r=>r.abort());await p.goto(url);await p.click('#welcomeNext');
  for(const key of ['steps','beat','solo','look','song','film'])await p.click(`[data-need="${key}"]`);
- await p.click('#welcomeNext');await p.click('[data-role="exam"]');await p.click('#welcomeNext');
+ await p.click('#welcomeNext');await p.click('[data-role="exam"]');await p.click('#welcomeNext');await settled(p);
  assert.equal(await p.evaluate(()=>practicePath),'steps');
  const visited=[];
  while(await p.isVisible('#tour')){
@@ -185,8 +189,101 @@ test('all six concerns: tempo, music, review, persistent priorities and cancella
   await p.click('#tourNext');
  }
  assert.ok(visited.includes('speed')&&visited.includes('track')&&visited.includes('review'));
- await p.reload();await p.click('#help');await p.click('#restartGuide');await p.click('#welcomeNext');await p.click('#welcomeNext');
+ await p.reload();await p.click('#help');await p.click('#restartGuide');await p.click('#welcomeNext');await p.click('#welcomeNext');await settled(p);
  assert.equal(await p.evaluate(()=>practicePath),'steps');
  await p.goto(url+'#night-shift/4/5.5');await p.waitForSelector('[data-frame="9"].on');
  assert.ok(await p.evaluate(()=>!run && $('tour').hidden && !document.querySelector('.guided')));assert.deepEqual(errors,[]);
+});
+
+test('startup gates the complete first frame and does not wait on optional WebGL',async t=>{
+ const {p,url,errors}=await fixture(t,{serviceWorkers:'block',reducedMotion:'reduce'});
+ await p.addInitScript(()=>{
+  const pending=new Promise(resolve=>window.releaseFonts=resolve);
+  Object.defineProperty(document.fonts,'ready',{get:()=>pending});
+ });
+ await p.route('**/engine.js',r=>r.abort());
+ await p.goto(url);
+ assert.ok(await p.isVisible('#startup'));
+ assert.ok(!await p.isVisible('#welcome'));
+ assert.ok(!await p.isVisible('#app'));
+ assert.ok(await p.evaluate(()=>document.querySelector('#welcome').open));
+ await p.evaluate(()=>window.releaseFonts());
+ await p.waitForSelector('#startup',{state:'detached'});
+ assert.ok(await p.isVisible('#welcome #avatar'));
+ assert.equal(await p.evaluate(()=>document.activeElement.id),'welcomeTitle');
+ await p.click('#skipWelcome');
+ assert.equal(await p.locator('footer').count(),0);
+ assert.ok(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+ await p.click('#help');
+ assert.match(await p.innerText('#content'),/键盘快捷键/);
+ assert.deepEqual(await p.locator('#content kbd').allTextContents(),['Space','←','→','F']);
+ assert.deepEqual(errors,[]);
+});
+
+test('startup failure unlocks a reload action, including during a modal welcome',async t=>{
+ const {p,url}=await fixture(t,{serviceWorkers:'block'});
+ await p.addInitScript(()=>{
+  Object.defineProperty(document.fonts,'ready',{get:()=>new Promise(()=>{})});
+  const schedule=window.setTimeout;
+  window.setTimeout=(fn,delay,...args)=>{
+   if(delay===12000) window.expireStartup=fn;
+   return schedule(fn,delay,...args);
+  };
+ });
+ await p.goto(url);
+ await p.evaluate(()=>window.expireStartup());
+ assert.equal(await p.getAttribute('html','data-startup'),'failed');
+ assert.ok(await p.isVisible('#startRetry'));
+ assert.equal(await p.locator('dialog[open]').count(),0);
+ assert.equal(await p.evaluate(()=>document.activeElement.id),'startRetry');
+});
+
+test('without JavaScript show only the recovery message and reload link',async t=>{
+ const {p,url}=await fixture(t,{javaScriptEnabled:false});
+ await p.goto(url);
+ assert.match(await p.innerText('#startup'),/请启用 JavaScript/);
+ assert.ok(await p.isVisible('#startup noscript a'));
+ assert.ok(!await p.isVisible('#app'));
+});
+
+async function welcomePage(p,page){
+ // Legacy WebViews slide the pane with two Web Animations, without a root
+ // view-transition flag. Check the actual destination and the incoming pane.
+ await p.waitForFunction(expected=>document.querySelector('#welcome').dataset.page===expected &&
+  !document.querySelector('#welcome .entryShell').getAnimations().some(a=>a.playState==='running'),
+  page,{timeout:4000});
+ await settled(p);
+}
+async function settled(p){
+ await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-groove-slide'));
+}
+for (const mode of ['motion','reduce','fallback']) test('guide replay and practice handoff: '+mode, async t=>{
+ const {p,url,errors}=await fixture(t,{reducedMotion:mode==='reduce'?'reduce':'no-preference',serviceWorkers:'block'});
+ if(mode==='fallback')await p.addInitScript(()=>Object.defineProperty(document,'startViewTransition',{value:undefined}));
+ await p.route('**/engine.js',r=>r.abort());
+ await p.goto(url);
+ await p.click('#skipWelcome');await p.click('#help');
+ const transition=async(id,dir)=>{
+  const direction=await p.evaluate(id=>{
+   const b=document.getElementById(id);
+   b.click();if(id==='welcomeNext')b.click();
+   return document.documentElement.dataset.grooveSlide||'none';
+  },id);
+  assert.equal(direction,mode==='reduce'?'none':dir);
+  await settled(p);
+  assert.equal(await p.locator('.guideCurtain').count(),0);
+ };
+ await transition('restartGuide','back');
+ assert.equal(await p.getAttribute('#welcome','data-page'),'1');
+ await p.click('#welcomeNext');
+ await welcomePage(p,'2');
+ assert.equal(await p.getAttribute('#welcome','data-page'),'2');
+ await transition('welcomeNext','next');
+ assert.ok(!await p.isVisible('#welcome'));
+ assert.equal(await p.getAttribute('#tour','data-tip'),'stage');
+ assert.ok(await p.isVisible('#coachSpot'));
+ assert.equal(await p.evaluate(()=>document.activeElement.id),'tipTitle');
+ assert.equal(await p.locator('footer').count(),0);
+ await p.click('#tourNext');assert.equal(await p.getAttribute('#tour','data-tip'),'lesson');
+ assert.deepEqual(errors,[]);
 });

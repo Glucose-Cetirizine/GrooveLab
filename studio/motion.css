@@ -5,3 +5,26 @@
 .motionReview .borderbtn{padding:6px 10px;min-height:36px;font-size:13px}
 #motionCues .on{background:#caff58;color:#152318}
 #motionStatus{font-size:14px;margin:10px 0}
+
+/* Route changes leave the shared deck, playback clock and tour highlight untouched. */
+@media (prefers-reduced-motion:no-preference){
+ .page[data-arrival]:not([hidden]){animation:groovePage 170ms cubic-bezier(.2,.65,.3,1)}
+ .page[data-arrival=back]{--page-in:-7px}
+ @keyframes groovePage{
+  from{opacity:.78;transform:translateX(var(--page-in,7px))}
+  to{opacity:1;transform:none}
+ }
+}
+
+/* Retain measurable layout for the shared dancer, including top-layer dialogs. */
+html[data-startup] {overflow:hidden;background:#101113}
+html[data-startup] body > :not(#startup),html[data-startup] body > :not(#startup) * {visibility:hidden!important}
+html[data-startup] dialog::backdrop {background:transparent!important;backdrop-filter:none!important}
+html[data-startup] body * {transition:none!important;animation:none!important}
+#startup {
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  padding:24px;background:#101113;color:#f5f6f5;text-align:center;font:14px system-ui,sans-serif
+}
+#startup .brand {justify-content:center;font:800 26px system-ui,sans-serif;margin-bottom:12px}
+#startStatus {color:#c2c6c9;margin:0}
+#startup a {display:inline-flex;align-items:center;min-height:44px;color:var(--lime);text-decoration:underline}

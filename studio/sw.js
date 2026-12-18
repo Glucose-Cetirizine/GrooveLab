@@ -4,7 +4,7 @@ const home=self.registration.scope,storage='groove-lab-trial-v1';
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(storage);
-  const response=await fetch(home,{cache:'force-cache'});
+  const response=await fetch(home,{cache:'no-cache'});
   if(response.ok && !response.redirected)await cache.put(home,response);
   await self.skipWaiting();
  })());

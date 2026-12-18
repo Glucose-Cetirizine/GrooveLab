@@ -30,8 +30,30 @@ function pickCourse(i,groups){
 }
 function setView(n){if(n==='human'){human();return} if(!dancer&&n==='model'){toast('此设备无法打开 3D，改用律动轨迹');n='wave'}view=n;all('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));$('stage').classList.toggle('wave',view==='wave');prevMark='';draw()}
 const refs=[['BV15x411Z7A4',40,'正拍下沉怎么做','Bobylien舞蹈教室 · 00:40'],['BV1dx411o7GS',1,'正拍上弹怎么做','Bobylien舞蹈教室 · 00:01'],['BV1qPkkYbEzq',0,'弹动与移动分解','KILIN蓝精灵'],['BV1ecSxBHEsY',0,'Bounce 加简单脚步','Zingogogo · 从 0 开始学 HipHop 02'],['BV15x411Z7A4',539,'下沉时的常见问题','Bobylien舞蹈教室 · 08:59'],['BV1dx411o7GS',335,'上弹时的常见问题','Bobylien舞蹈教室 · 05:35'],['BV1A9UVBeEn1',0,'入门弹动练习','Zingogogo · 从 0 开始学 HipHop 01']];
-function human(){pause();let step=loop?anchor:idxAt(pos<0?pickup:pos);let picks=(course===0?[[0,4,6],[2,0,3],[3,2,4],[3,6,0]]:course===1?[[1,5,2],[2,1,5],[2,1,3],[1,5,2]]:[[2,6,0],[2,3,6],[3,2,0],[2,3,6]])[step];let v=picks.map(k=>refs[k]);dialog('真人参考 · '+courses[course][4][step],'<p>跟练已暂停。以下是弹动和脚步的真人基础课，不一定与本节动作相同。通过哔哩哔哩联网观看。</p><div id="teacherPlayer" hidden></div>'+v.map(([id,t,name,by],i)=>'<div class="reference"><button class="choice" data-ref="'+i+'"><span><b>'+name+'</b><small>'+by+'</small></span>'+icon('Play')+'</button><a title="打开 B 站原视频" class="icon" href="https://www.bilibili.com/video/'+id+'/?t='+t+'" target="_blank" rel="noopener noreferrer" aria-label="打开原视频">'+icon('ExternalLink')+'</a></div>').join('')+'<p>若播放器不可用，点右侧箭头打开原视频。</p><button class="primary" id="comeBack">回到跟练</button>');bind('comeBack',closeModal);all('[data-ref]').forEach((b,i)=>b.onclick=()=>{let [id,t]=v[i];$('teacherPlayer').hidden=false;$('modal').classList.add('watching');$('teacherPlayer').innerHTML='<iframe title="真人教学" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" src="https://player.bilibili.com/player.html?bvid='+id+'&t='+t+'&autoplay=1&danmaku=0"></iframe>';all('[data-ref]').forEach(a=>a.classList.toggle('active',a===b));$('modal').scrollTop=0})}
-$('modal').addEventListener('close',()=>{if($('teacherPlayer'))$('teacherPlayer').replaceChildren();$('modal').classList.remove('watching')});
+let stopReference=()=>{};
+function watchReference(frame,link){
+ stopReference();
+ let ready=false;
+ const fallback=()=>{
+  if(!frame.isConnected||!$('modal').open)return;
+  link.classList.add('videoFallback');
+  link.setAttribute('aria-label','去 B 站看原视频');
+  link.textContent='去 B 站看 ↗';
+ };
+ const timer=setTimeout(()=>{if(!ready)fallback()},8000);
+ frame.onload=()=>{ready=true;clearTimeout(timer)};
+ frame.onerror=fallback;
+ window.addEventListener('offline',fallback);
+ stopReference=()=>{
+  clearTimeout(timer);frame.onload=frame.onerror=null;
+  window.removeEventListener('offline',fallback);
+  link.classList.remove('videoFallback');link.innerHTML=icon('ExternalLink');
+  link.setAttribute('aria-label','打开原视频');stopReference=()=>{};
+ };
+ if(!navigator.onLine)fallback();
+}
+function human(){pause();let step=loop?anchor:idxAt(pos<0?pickup:pos);let picks=(course===0?[[0,4,6],[2,0,3],[3,2,4],[3,6,0]]:course===1?[[1,5,2],[2,1,5],[2,1,3],[1,5,2]]:[[2,6,0],[2,3,6],[3,2,0],[2,3,6]])[step];let v=picks.map(k=>refs[k]);dialog('真人参考 · B站 · '+courses[course][4][step],'<div id="teacherPlayer" hidden></div>'+v.map(([id,t,name,by],i)=>'<div class="reference"><button class="choice" data-ref="'+i+'"><span><b>'+name+'</b><small>'+by+'</small></span>'+icon('Play')+'</button><a title="打开 B 站原视频" class="icon" href="https://www.bilibili.com/video/'+id+'/?t='+t+'" target="_blank" rel="noopener noreferrer" aria-label="打开原视频">'+icon('ExternalLink')+'</a></div>').join('')+'<button class="primary" id="comeBack">回到跟练</button>');bind('comeBack',closeModal);all('[data-ref]').forEach((b,i)=>b.onclick=()=>{let [id,t]=v[i];$('teacherPlayer').hidden=false;$('modal').classList.add('watching');$('teacherPlayer').innerHTML='<iframe title="真人教学" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" src="https://player.bilibili.com/player.html?bvid='+id+'&t='+t+'&autoplay=1&danmaku=0"></iframe>';watchReference($('teacherPlayer').firstElementChild,b.nextElementSibling);all('[data-ref]').forEach(a=>a.classList.toggle('active',a===b));$('modal').scrollTop=0})}
+$('modal').addEventListener('close',()=>{stopReference();if($('teacherPlayer'))$('teacherPlayer').replaceChildren();$('modal').classList.remove('watching')});
 function motion(b,s){
  const pose=phrasePose(b,s), tail=mod(b,nbeats())-nbeats()+.5;
  if(!loop&&s<3&&tail>0){
