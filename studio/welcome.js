@@ -70,23 +70,92 @@ const onboarding=(()=>{
   screen.scrollTop=0;$('welcomeTitle').focus({preventScroll:true});
  }
  function show(n){
-  if($('modal').open)closeModal();
-  screen.showModal();introPage(n);
+  const open=()=>{
+   if($('modal').open)closeModal();
+   screen.showModal();introPage(n);
+  };
+  // First launch already has the startup cover. Only a replay needs a transition.
+  if($('modal').open)handoff(open,'back');else open();
  }
  function dismiss(){
   cancelAnimationFrame(animation);
   if($('introStage').contains($('avatar')))$('stage').insertBefore($('avatar'),$('curve'));
   screen.close();draw();
  }
- function skip(){remember();dismiss()}
+ function skip(){if(switching||!screen.open)return;remember();dismiss()}
  screen.oncancel=e=>{e.preventDefault();skip()};bind('skipWelcome',skip);
- bind('welcomeBack',()=>introPage(page-1));
- bind('welcomeNext',()=>{if(page<2)introPage(page+1);else start()});
+ let switching=false;
+ // A dialog lives in the top layer. Capture both the dialog and the practice
+ // surface together so the dancer, cutout and coach card arrive in one frame.
+ async function handoff(render,direction){
+  if(switching)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){render();return}
+  switching=true;
+  const root=document.documentElement;
+  root.dataset.grooveSlide=direction;
+  let committed=false;
+  const commit=()=>{if(!committed){committed=true;render()}};
+  try{
+   if(document.startViewTransition){
+    const transition=document.startViewTransition(commit);
+    transition.ready.catch(()=>{}); // OS or browser can skip snapshots.
+    await transition.finished;
+   }else{
+    // Older WebViews: a temporary top-layer cover bridges the dialog swap.
+    const cover=document.createElement('dialog');
+    cover.className='guideCurtain';cover.setAttribute('aria-hidden','true');
+    cover.oncancel=e=>e.preventDefault();
+    document.body.append(cover);
+    try{
+     cover.showModal();
+     const offset=direction==='back'?'-100%':'100%';
+     const play=(a,b)=>cover.animate([{transform:'translateY('+a+')'},{transform:'translateY('+b+')'}],
+       {duration:175,easing:'cubic-bezier(.4,0,.15,1)'}).finished;
+     await play(offset,'0%');
+     cover.close();commit();cover.showModal();
+     await play('0%',direction==='back'?'100%':'-100%');
+    }finally{cover.close();cover.remove()}
+   }
+  }catch(e){
+   if(!committed)commit();else console.error(e);
+  }finally{
+   delete root.dataset.grooveSlide;
+   switching=false;
+   if(screen.open)$('welcomeTitle').focus({preventScroll:true});
+   else if(!tour.hidden){locate();$('tipTitle').focus({preventScroll:true})}
+  }
+ }
+ window.addEventListener('keydown',e=>{
+  if(switching&&['Enter','Space','Escape','ArrowLeft','ArrowRight','KeyF'].includes(e.code)){
+   e.preventDefault();e.stopImmediatePropagation();
+  }
+ },true);
+ function slide(n){
+  if(switching||n<0||n>2)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){introPage(n);return}
+  const dir=n>page?1:-1;
+  switching=true;
+  const render=()=>{if(screen.open)introPage(n)};
+  const done=()=>{$('welcomeNext').disabled=false;if(screen.open)$('welcomeTitle').focus({preventScroll:true});switching=false;delete document.documentElement.dataset.grooveSlide};
+  if(document.startViewTransition){
+   $('welcomeNext').disabled=true;
+   document.documentElement.dataset.grooveSlide=dir>0?'next':'back';
+   const change=document.startViewTransition(render);
+   change.finished.then(done,done);
+  }else{
+   const pane=screen.querySelector('.entryShell');
+   const play=(a,b)=>pane.animate([{transform:'translateY('+a+'vh)'},{transform:'translateY('+b+'vh)'}],{duration:175,easing:a?'ease-out':'ease-in'}).finished;
+   play(0,-100*dir).then(()=>{render();return play(100*dir,0)}).then(done,done);
+  }
+ }
+ bind('welcomeBack',()=>slide(page-1));
+ bind('welcomeNext',()=>{if(switching)return;if(!screen.open)return;if(page<2)slide(page+1);else handoff(()=>{if(screen.open)start()},'next')});
 
  // Each step points to an existing control. The controls and their dialogs stay live.
  const tips={
-  stage:['#stage','先看身体怎么弹','左右拖动舞者，转到侧面。看腰带的位置，别只盯着脚。'],
-  go:['#go','跟着跳一个八拍','点播放，听四拍预备。数到 1 往下沉，数到 2 之前弹回来。练完八拍会停。'],
+  lesson:['.lesson','选动作，分段练','在基本功库换动作。点跟练步骤，单独练最难的一段。'],
+  stage:['#stage','示范区 · 先看身体怎么弹','左右拖动舞者，转到侧面。看腰带的位置，别只盯着脚。'],
+  go:['#go','跟着跳一个八拍','底部可调速、循环。点播放，听四拍预备。数到 1 往下沉，数到 2 之前弹回来。练完八拍会停。'],
   detail:['#detail','看清两拍之间的动作','点「难点拆解」，依次点 1、&、2。切到髋膝，看身体什么时候弹回来。'],
   speed:['#speed','给自己慢一点的速度','点 BPM，试试 75。能稳稳跟上，再用加号一点点提速。'],
   track:['#track','换首歌，保持同样的速度','点曲名，试听另一首歌。先不选「用曲目原速」，听听同一个动作落在哪儿。'],
@@ -100,12 +169,25 @@ const onboarding=(()=>{
   remember();dismiss();route('train');pickCourse(0);
   const primary=selected[0];practicePath=primary?needs[primary][1]:roles[role][2];
   const base=roles[role][3].split(' ');
+  if(role==='beginner')base.splice(1,0,'lesson');
   order=[...new Set([...base,...selected.map(k=>needs[k][2])])];
   if(selected.includes('song')&&!order.includes('speed'))order.splice(order.indexOf('track'),0,'speed');
   if(order.includes('solo')){order=order.filter(k=>k!=='solo');order.push('solo')}
   step=0;tour.hidden=false;present();
  }
+ const spot=document.createElement('div');
+ spot.id='coachSpot';spot.setAttribute('aria-hidden','true');tour.before(spot);
+ function shade(){
+  if(tour.hidden||!highlight)return;
+  const box=(tour.dataset.tip==='go'?$('deck'):highlight).getBoundingClientRect();
+  Object.assign(spot.style,{top:box.top-3+'px',left:box.left-3+'px',width:box.width+6+'px',height:box.height+6+'px'});
+ }
+ window.addEventListener('scroll',shade,{passive:true});
+ new ResizeObserver(shade).observe($('stage'));
  function locate(){
+  positionTip();shade();
+ }
+ function positionTip(){
   if(tour.hidden||$('modal').open||inClass)return;
   const key=soloReady?'go':order[step];
   highlight?.classList.remove('guided');highlight=document.querySelector(tips[key][0]);
@@ -129,6 +211,11 @@ const onboarding=(()=>{
   }
   highlight.scrollIntoView({block:'center',behavior:'instant'});
   const a=highlight.getBoundingClientRect();
+  if(key==='lesson'&&mobile){
+   highlight.scrollIntoView({behavior:'instant',block:'end'});
+   const top=highlight.getBoundingClientRect().top;
+   tour.style.left=(innerWidth-w)/2+'px';tour.style.top=Math.max(gap,top-h-gap)+'px';return;
+  }
   const side=!mobile&&Math.max(a.left,innerWidth-a.right)>w+gap*2;
   const x=side?(a.left>innerWidth-a.right?a.left-w-gap:a.right+gap):clamp((a.left+a.right-w)/2,gap,innerWidth-w-gap);
   const y=side?(a.top+a.bottom-h)/2:['detail','review','teach'].includes(key)?innerHeight-h-gap:a.top>h+2*gap?a.top-h-gap:a.bottom+gap;
@@ -180,5 +267,5 @@ const onboarding=(()=>{
  $('modal').addEventListener('close',locate);
  window.addEventListener('resize',()=>{if(screen.open&&!moving)preview();locate()});
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').open&&!tour.hidden)leave()});
- return {enter(){if(!seen)show(0)},show,leave,finishEight,refresh(){if(screen.open&&!moving)preview()}};
+ return {enter(){if(!seen)show(0)},show,leave,finishEight,refresh(){if(screen.open){cancelAnimationFrame(animation);preview()}}};
 })();
