@@ -128,10 +128,12 @@ test('guided practice: multiple needs, one real eight, half-beat, chosen path, i
  await p.route('**/engine.js',r=>r.abort());await p.goto(url);
  await p.waitForSelector('#startup',{state:'detached'});
  assert.ok(await p.isVisible('#welcomeNext'));
- await p.tap('#welcomeNext');await p.tap('[data-need="steps"]');await p.tap('[data-need="solo"]');
- await p.tap('#welcomeNext');await p.tap('[data-role="beginner"]');await p.tap('#welcomeBack');
+ await p.tap('#welcomeNext');await welcomePage(p,'1');
+ await p.tap('[data-need="steps"]');await p.tap('[data-need="solo"]');
+ await p.tap('#welcomeNext');await welcomePage(p,'2');
+ await p.tap('[data-role="beginner"]');await p.tap('#welcomeBack');await welcomePage(p,'1');
  assert.equal(await p.locator('[data-need][aria-pressed=true]').count(),2);
- await p.tap('#welcomeNext');await p.tap('#welcomeNext');await settled(p);
+ await p.tap('#welcomeNext');await welcomePage(p,'2');await p.tap('#welcomeNext');await settled(p);
  assert.ok(await p.isVisible('#stage #avatar'));assert.ok(await p.isVisible('#tour'));
  assert.ok(await p.evaluate(()=>!run && practicePath==='steps'));
  const seen=[];
@@ -160,7 +162,7 @@ test('guided practice: multiple needs, one real eight, half-beat, chosen path, i
  assert.ok(await p.evaluate(()=>course===2 && prevStep===0 && log.length===0));
  await p.reload();assert.ok(!await p.isVisible('#welcome'));assert.ok(!await p.isVisible('#tour'));
  await p.tap('#help');await p.tap('#restartGuide');await settled(p);assert.equal(await p.locator('[data-need][aria-pressed=true]').count(),2);
- await p.tap('#welcomeNext');await p.tap('[data-role="teacher"]');await p.tap('#welcomeNext');await settled(p);
+ await p.tap('#welcomeNext');await welcomePage(p,'2');await p.tap('[data-role="teacher"]');await p.tap('#welcomeNext');await settled(p);
  assert.equal(await p.getAttribute('#tour','data-tip'),'teach');await p.tap('#teach');await p.tap('#x');await p.tap('#leaveTour');
  assert.ok(!await p.isVisible('#tour'));assert.deepEqual(errors,[]);
 });
@@ -244,6 +246,14 @@ test('without JavaScript show only the recovery message and reload link',async t
  assert.ok(!await p.isVisible('#app'));
 });
 
+async function welcomePage(p,page){
+ // Legacy WebViews slide the pane with two Web Animations, without a root
+ // view-transition flag. Check the actual destination and the incoming pane.
+ await p.waitForFunction(expected=>document.querySelector('#welcome').dataset.page===expected &&
+  !document.querySelector('#welcome .entryShell').getAnimations().some(a=>a.playState==='running'),
+  page,{timeout:4000});
+ await settled(p);
+}
 async function settled(p){
  await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-groove-slide'));
 }
@@ -266,12 +276,7 @@ for (const mode of ['motion','reduce','fallback']) test('guide replay and practi
  await transition('restartGuide','back');
  assert.equal(await p.getAttribute('#welcome','data-page'),'1');
  await p.click('#welcomeNext');
- // Legacy WebViews slide the pane with two Web Animations, without a root
- // view-transition flag. Check the actual destination and the incoming pane.
- await p.waitForFunction(()=>document.querySelector('#welcome').dataset.page==='2' &&
-  !document.querySelector('#welcome .entryShell').getAnimations().some(a=>a.playState==='running'),
-  null,{timeout:4000});
- await settled(p);
+ await welcomePage(p,'2');
  assert.equal(await p.getAttribute('#welcome','data-page'),'2');
  await transition('welcomeNext','next');
  assert.ok(!await p.isVisible('#welcome'));
